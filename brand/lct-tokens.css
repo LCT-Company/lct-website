@@ -1,0 +1,62 @@
+/* LCT — Logic Creative Technologies
+   Design tokens. Fonts: IBM Plex Sans + IBM Plex Sans Arabic (SIL OFL). */
+
+:root {
+  /* Colour */
+  --lct-ink: #14213D;          /* primary: text, logo, dark grounds */
+  --lct-paper: #F7F8FA;        /* light ground, panels */
+  --lct-white: #FFFFFF;        /* page ground */
+  --lct-signal: #E8590C;       /* the cursor square and graphics only, never body text */
+  --lct-signal-deep: #B8470A;  /* coloured text and links on light grounds (AA 5.3:1 on white) */
+  --lct-slate: #5B6577;        /* secondary text (AA 5.9:1 on white) */
+  --lct-rule: #D9DEE7;         /* lines, table borders */
+  --lct-on-ink-muted: #AEB7C6; /* secondary text on Ink (AA 7.9:1) */
+
+  /* Type */
+  --lct-font-latin: "IBM Plex Sans", system-ui, sans-serif;
+  --lct-font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --lct-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --lct-weight-light: 300;
+  --lct-weight-regular: 400;
+  --lct-weight-medium: 500;
+  --lct-weight-semibold: 600;
+  --lct-weight-bold: 700;
+
+  /* Type scale (px). Arabic uses the same sizes with taller line heights. */
+  --lct-size-display: 48px;  --lct-lh-display: 1.15; --lct-lh-display-ar: 1.35;
+  --lct-size-h1: 34px;       --lct-lh-h1: 1.2;        --lct-lh-h1-ar: 1.4;
+  --lct-size-h2: 24px;       --lct-lh-h2: 1.25;       --lct-lh-h2-ar: 1.45;
+  --lct-size-h3: 18px;       --lct-lh-h3: 1.35;       --lct-lh-h3-ar: 1.55;
+  --lct-size-body: 16px;     --lct-lh-body: 1.55;     --lct-lh-body-ar: 1.75;
+  --lct-size-small: 13px;    --lct-lh-small: 1.5;     --lct-lh-small-ar: 1.7;
+  --lct-size-caption: 11px;  --lct-lh-caption: 1.45;  --lct-lh-caption-ar: 1.65;
+
+  /* Spacing (4 px base) and shape */
+  --lct-space-1: 4px;  --lct-space-2: 8px;  --lct-space-3: 12px; --lct-space-4: 16px;
+  --lct-space-5: 24px; --lct-space-6: 32px; --lct-space-7: 48px; --lct-space-8: 64px;
+  --lct-radius: 2px;   /* LCT is square-edged; keep corners almost sharp */
+
+  /* The cursor: size relative to the text it follows */
+  --lct-cursor-size: 0.32em;
+  --lct-cursor-gap: 0.12em;
+
+  /* Motion (digital only) */
+  --lct-blink: 1.06s;                          /* one on/off cycle */
+  --lct-type-char: 55ms;                       /* per character when typing */
+  --lct-travel: 1400ms;                        /* square along the L path */
+  --lct-ease: cubic-bezier(0.65, 0, 0.35, 1);  /* calm in-out */
+}
+
+/* The cursor square after a heading: <h2>Our services<span class="lct-cursor"></span></h2> */
+.lct-cursor {
+  display: inline-block;
+  width: var(--lct-cursor-size);
+  height: var(--lct-cursor-size);
+  margin-inline-start: var(--lct-cursor-gap);
+  background: var(--lct-signal);
+  vertical-align: baseline;
+}
+.lct-cursor--blink { animation: lct-blink var(--lct-blink) steps(1, end) 3; }
+@keyframes lct-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lct-cursor--blink { animation: none; } }

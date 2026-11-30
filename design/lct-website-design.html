@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCT | Smart solutions. Easier life.</title>
+<style>
+@font-face{font-family:"Plex Arabic";src:url("fonts/IBMPlexSansArabic-Regular.ttf");font-weight:400}
+@font-face{font-family:"Plex Arabic";src:url("fonts/IBMPlexSansArabic-Medium.ttf");font-weight:500}
+@font-face{font-family:"Plex Arabic";src:url("fonts/IBMPlexSansArabic-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"Plex Arabic";src:url("fonts/IBMPlexSansArabic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Plex";src:url("fonts/IBMPlexSans-Regular.ttf");font-weight:400}
+@font-face{font-family:"Plex";src:url("fonts/IBMPlexSans-Medium.ttf");font-weight:500}
+@font-face{font-family:"Plex";src:url("fonts/IBMPlexSans-SemiBold.ttf");font-weight:600}
+@font-face{font-family:"Plex";src:url("fonts/IBMPlexSans-Bold.ttf");font-weight:700}
+:root{
+  --white:#FFFFFF; --paper:#F7F8FA; --rule:#D9DEE7; --slate:#5B6577;
+  --ink:#14213D; --ink-950:#0C1528; --panel:#1B2A4B; --ink-700:#22325A; --line:#2A3756; --muted:#AEB7C6;
+  --signal:#E8590C; --signal-deep:#B8470A;
+  --max:1280px; --pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:"Plex Arabic",sans-serif;line-height:1.8}
+html[lang=en] body{font-family:"Plex","Plex Arabic",sans-serif;line-height:1.6}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+[data-en]{display:none} html[lang=en] [data-en]{display:revert} html[lang=en] [data-ar]{display:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.cur{display:inline-block;width:.3em;height:.3em;background:var(--signal);margin-inline-start:.1em}
+bdi{unicode-bidi:isolate}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:none;color:var(--ink);transition:background .15s,color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink-700);border-color:var(--ink-700)}
+.btn.ghost:hover{background:var(--paper)}
+.on-dark .btn{border-color:var(--paper);color:var(--paper)}
+.on-dark .btn.primary{background:var(--paper);color:var(--ink)}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;height:76px;gap:48px}
+.logo{height:26px;width:auto;display:block}
+.nav{display:flex;gap:36px;font-size:15px;margin-inline-start:auto}
+.nav a{text-decoration:none;color:var(--slate);min-height:44px;display:inline-flex;align-items:center;position:relative}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:8px;height:1.5px;background:var(--ink);transform:scaleX(0);transition:transform .2s}
+.nav a:hover{color:var(--ink)} .nav a:hover::after{transform:scaleX(1)}
+.lang{min-height:40px;padding:0 16px;font-size:14px;font-weight:500;border-color:var(--rule)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center;padding-top:72px;padding-bottom:88px;min-height:calc(100vh - 76px - 104px)}
+.hero h1{font-size:clamp(46px,5.6vw,84px);font-weight:700;line-height:1.14;letter-spacing:-.01em}
+html[lang=en] .hero h1{line-height:1.03;letter-spacing:-.028em}
+.hero .lead{margin-top:28px;font-size:20px;color:var(--slate);max-width:40ch}
+.hero .ctas{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.shot{position:relative;aspect-ratio:4/3.2}
+.shot .frame{position:absolute;inset:0;overflow:hidden;background:var(--paper)}
+.shot .frame img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.shot:hover .frame img{transform:scale(1.025)}
+.shot .sq{position:absolute;inset-inline-end:-22px;bottom:-22px;width:88px;height:88px;background:var(--signal)}
+.shot .tagline{position:absolute;inset-inline-start:24px;bottom:24px;background:var(--white);padding:14px 18px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 12px 32px rgba(20,33,61,.14)}
+.shot .tagline i{width:10px;height:10px;background:var(--signal);display:inline-block}
+
+/* facts */
+.facts{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts dl{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:28px 0;padding-inline-end:24px}
+.fact+.fact{border-inline-start:1px solid var(--rule);padding-inline-start:28px}
+.fact dt{font-size:14px;color:var(--slate)}
+.fact dd{font-size:18px;font-weight:600;margin-top:2px}
+
+/* sections */
+.block{padding:136px 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:72px;margin-bottom:64px;align-items:end}
+.head h2{font-size:clamp(32px,3.4vw,50px);font-weight:700;line-height:1.18;letter-spacing:-.01em}
+.head p{color:var(--slate);font-size:18px;max-width:52ch}
+
+/* work */
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+.work .photo{grid-row:span 2;position:relative;min-height:560px;overflow:hidden}
+.work .photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.work .photo:hover img{transform:scale(1.025)}
+.work article{border:1px solid var(--rule);padding:40px;display:flex;flex-direction:column;background:var(--white);transition:transform .2s,box-shadow .2s}
+.work article:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(20,33,61,.08)}
+.status{font-size:14px;display:inline-flex;align-items:center;gap:10px;font-weight:500}
+.status i{width:10px;height:10px;background:var(--signal);display:inline-block}
+.status.later{color:var(--slate)} .status.later i{background:none;outline:1.5px solid var(--slate);outline-offset:-1.5px}
+.work h3{font-size:28px;font-weight:700;margin-top:28px;line-height:1.25}
+.work p{color:var(--slate);font-size:17px;margin-top:12px;max-width:46ch}
+.work ul{list-style:none;margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.work li{font-size:14px;padding:6px 12px;background:var(--paper);border:1px solid var(--rule)}
+
+/* brands */
+.brands{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:24px}
+.saloony{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);min-height:440px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.saloony:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(20,33,61,.08)}
+.saloony .txt{padding:48px;display:flex;flex-direction:column}
+.saloony .label{font-size:14px;color:var(--slate)}
+.saloony .name{font-size:clamp(48px,4.6vw,76px);font-weight:700;line-height:1;margin-top:20px;letter-spacing:-.02em}
+.saloony p{color:var(--slate);font-size:17px;margin-top:20px}
+.saloony .go{margin-top:auto;font-size:15px;font-weight:600;color:var(--signal-deep);padding-top:24px}
+.saloony .pic{overflow:hidden} .saloony .pic img{transition:transform .6s} .saloony:hover .pic img{transform:scale(1.025)}
+.next{border:1.5px dashed var(--rule);padding:40px;display:flex;flex-direction:column;justify-content:space-between;color:var(--slate)}
+.next .ghost-mark{width:56px;height:56px;border:1.5px dashed var(--rule)}
+.next strong{color:var(--ink);font-size:22px;font-weight:700;display:block;margin-bottom:8px}
+
+/* principles (dark band) */
+.how{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.how .bg{position:absolute;inset-block:0;inset-inline-end:0;width:44%}
+.how .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(20,33,61,0) 35%,var(--ink))}
+html[dir=ltr] .how .bg::after{background:linear-gradient(to left,rgba(20,33,61,0) 35%,var(--ink))}
+.how .wrap{position:relative}
+.how .head p{color:var(--muted)}
+.how .head{gap:16px;margin-bottom:48px}
+.how .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;max-width:760px}
+.how .grid div{padding:36px 0;border-top:1px solid var(--line);padding-inline-end:40px}
+.how h3{font-size:22px;font-weight:600}
+.how p{color:var(--muted);font-size:16px;margin-top:10px;max-width:36ch}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:88px;position:relative}
+.contact h2{font-size:clamp(32px,3.4vw,50px);font-weight:700}
+.contact .mail{display:inline-block;margin-top:28px;font-size:clamp(36px,4.6vw,68px);font-weight:700;text-decoration:none;line-height:1.1;letter-spacing:-.02em;background:linear-gradient(var(--signal),var(--signal)) 0 100%/0 3px no-repeat;transition:background-size .3s}
+.contact .mail:hover{background-size:100% 3px}
+.contact .reply{color:var(--slate);font-size:17px;margin-top:20px}
+.contact .ctas{margin-top:36px;display:flex;gap:12px}
+.contact dl{display:grid;gap:28px;align-content:start;border-inline-start:1px solid var(--rule);padding-inline-start:40px}
+.contact dt{font-size:14px;color:var(--slate)}
+.contact dd{font-size:17px;margin-top:4px}
+
+/* footer */
+footer{background:var(--ink-950);color:var(--paper);padding:88px 0 36px;position:relative}
+footer .sq{position:absolute;top:0;inset-inline-end:var(--pad);width:56px;height:56px;background:var(--signal);transform:translateY(-50%)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:48px}
+.fgrid h4{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:14px}
+.fgrid ul{list-style:none;display:grid;gap:2px;font-size:15px}
+.fgrid a{text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.fgrid a:hover{text-decoration:underline;text-underline-offset:4px}
+.tag{color:var(--muted);margin-top:16px;font-size:15px}
+.legalrow{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero .wrap,.head,.work,.brands,.contact .wrap,.saloony{grid-template-columns:1fr}
+  .work .photo{min-height:300px;grid-row:auto}
+  .facts dl,.how .grid{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .nav{display:none} .how .bg{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a href="#" aria-label="LCT"><svg class="logo" viewBox="0 -1 122.98 34" role="img" aria-label="LCT"><path d="M3.530085959885387 32.0V0.0H10.498567335243553V25.810888252149H22.693409742120345V32.0ZM38.372492836676216 32.550143266475644Q35.117478510028654 32.550143266475644 32.504297994269336 31.51862464183381Q29.891117478510026 30.487106017191977 28.057306590257877 28.446991404011463Q26.223495702005728 26.406876790830946 25.214899713467048 23.35816618911175Q24.206303724928365 20.30945558739255 24.206303724928365 16.22922636103152Q24.206303724928365 12.194842406876791 25.214899713467048 9.054441260744987Q26.223495702005728 5.914040114613183 28.057306590257877 3.7822349570200586Q29.891117478510026 1.6504297994269344 32.504297994269336 0.5501432664756454Q35.117478510028654 -0.5501432664756436 38.372492836676216 -0.5501432664756436Q42.81948424068768 -0.5501432664756436 45.70773638968481 1.2607449856733535Q48.59598853868195 3.0716332378223505 50.33810888252149 6.9684813753581665L44.332378223495695 10.08595988538682Q43.69054441260745 8.068767908309457 42.33810888252149 6.853868194842407Q40.985673352435526 5.6389684813753576 38.372492836676216 5.6389684813753576Q35.30085959885387 5.6389684813753576 33.44412607449857 7.633237822349571Q31.587392550143264 9.627507163323784 31.587392550143264 13.432664756446993V18.56733524355301Q31.587392550143264 22.372492836676216 33.44412607449857 24.36676217765043Q35.30085959885387 26.361031518624642 38.372492836676216 26.361031518624642Q40.939828080229226 26.361031518624642 42.4756446991404 24.96275071633238Q44.01146131805157 23.564469914040117 44.74498567335243 21.593123209169054L50.429799426934096 24.893982808022923Q48.64183381088825 28.56160458452722 45.730659025787965 30.55587392550143Q42.81948424068768 32.550143266475644 38.372492836676216 32.550143266475644ZM68.08022922636103 6.189111747851005V32.0H61.11174785100287V6.189111747851005H52.44699140401146V0.0H76.74498567335243V6.189111747851005Z" fill="#14213D"/><rect x="82.98" y="0" width="10" height="10" fill="#E8590C"/>
+</svg></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#work"><span data-ar>ما نقدمه</span><span data-en>What we do</span></a>
+    <a href="#brands"><span data-ar>علاماتنا</span><span data-en>Brands</span></a>
+    <a href="#how"><span data-ar>طريقتنا</span><span data-en>How we work</span></a>
+    <a href="#contact"><span data-ar>تواصل معنا</span><span data-en>Contact</span></a>
+  </nav>
+  <button class="btn lang" id="lang" type="button"><span data-ar lang="en">English</span><span data-en lang="ar">العربية</span></button>
+</div></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1><span data-ar>حلول ذكية، لحياة أسهل.<span class="cur" aria-hidden="true"></span></span><span data-en>Smart solutions. Easier life.<span class="cur" aria-hidden="true"></span></span></h1>
+    <p class="lead"><span data-ar>LCT شركة مصرية للحلول الرقمية والذكاء الاصطناعي. نبني منتجات رقمية نملكها وندير كل منها كعلامة مستقلة، ونطوّر وكلاء ذكاء اصطناعي وحلولًا رقمية للشركات.</span><span data-en>LCT is an Egyptian digital solutions and AI company. We build digital products we own, run each one as its own brand, and develop AI agents and digital solutions for companies.</span></p>
+    <div class="ctas">
+      <a class="btn primary" href="#contact"><span data-ar>تواصل معنا</span><span data-en>Contact us</span></a>
+      <a class="btn ghost" href="#brands"><span data-ar>تعرّف على علاماتنا</span><span data-en>See our brands</span></a>
+    </div>
+  </div>
+  <div class="shot">
+    <div class="frame"><img src="images/office.webp" alt=""></div>
+    <span class="sq" aria-hidden="true"></span>
+    <span class="tagline"><i></i><span data-ar>القاهرة، مصر</span><span data-en>Cairo, Egypt</span></span>
+  </div>
+</div></section>
+
+<div class="facts"><div class="wrap"><dl>
+  <div class="fact"><dt><span data-ar>المقر</span><span data-en>Head office</span></dt><dd><span data-ar>مصر الجديدة، القاهرة</span><span data-en>Heliopolis, Cairo</span></dd></div>
+  <div class="fact"><dt><span data-ar>تأسست</span><span data-en>Founded</span></dt><dd><span data-ar>أكتوبر 2026</span><span data-en>October 2026</span></dd></div>
+  <div class="fact"><dt><span data-ar>الكيان القانوني</span><span data-en>Legal entity</span></dt><dd><span data-ar>شركة ذات مسئولية محدودة</span><span data-en>Limited liability company</span></dd></div>
+  <div class="fact"><dt><span data-ar>اللغات</span><span data-en>Languages</span></dt><dd><span data-ar>العربية والإنجليزية</span><span data-en>Arabic and English</span></dd></div>
+</dl></div></div>
+
+<section class="block" id="work"><div class="wrap">
+  <div class="head">
+    <h2><span data-ar>نعمل في اتجاهين</span><span data-en>Two lines of work</span></h2>
+    <p><span data-ar>نبدأ بمنتجاتنا الخاصة، ثم ننقل ما نتعلمه منها إلى الشركات التي تريد حلولًا رقمية وذكاءً اصطناعيًا يناسب طريقة عملها.</span><span data-en>We start with products of our own, then bring what we learn to companies that want digital and AI solutions shaped around how they work.</span></p>
+  </div>
+  <div class="work">
+    <div class="photo"><img src="images/team.webp" alt=""></div>
+    <article>
+      <span class="status"><i></i><span data-ar>نعمل عليها الآن</span><span data-en>In progress now</span></span>
+      <h3><span data-ar>منتجات نملكها</span><span data-en>Products we own</span></h3>
+      <p><span data-ar>نبني المنتج من الفكرة حتى التشغيل اليومي، ويصبح كل منتج علامة لها اسمها وفريقها وحساباتها.</span><span data-en>We take a product from idea to daily operation. Each one becomes a brand with its own name, team and accounts.</span></p>
+      <ul><li><span data-ar>تطبيقات iOS وAndroid</span><span data-en>iOS and Android apps</span></li><li><span data-ar>مواقع ويب</span><span data-en>Web</span></li><li><span data-ar>تصميم وتطوير وتشغيل</span><span data-en>Design, build, operate</span></li></ul>
+    </article>
+    <article>
+      <span class="status later"><i></i><span data-ar>بعد إطلاق أول منتج</span><span data-en>After our first launch</span></span>
+      <h3><span data-ar>حلول للشركات</span><span data-en>Solutions for companies</span></h3>
+      <p><span data-ar>وكلاء ذكاء اصطناعي وحلول رقمية مصممة حول طريقة عمل كل شركة، بعقود مباشرة.</span><span data-en>AI agents and digital solutions shaped around how each company works, under direct contracts.</span></p>
+      <ul><li><span data-ar>وكلاء ذكاء اصطناعي</span><span data-en>AI agents</span></li><li><span data-ar>أتمتة المهام</span><span data-en>Automation</span></li><li><span data-ar>مواقع وتطبيقات</span><span data-en>Websites and apps</span></li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="block" id="brands" style="padding-top:0"><div class="wrap">
+  <div class="head">
+    <h2><span data-ar>علامات تملكها LCT</span><span data-en>Brands owned by LCT</span></h2>
+    <p><span data-ar>كل علامة تواجه عملاءها باسمها وهويتها، وتملكها LCT قانونيًا.</span><span data-en>Each brand faces its customers under its own name and identity, and is legally owned by LCT.</span></p>
+  </div>
+  <div class="brands">
+    <a class="saloony" href="https://saloonyapp.com" rel="noopener">
+      <div class="txt">
+        <span class="label"><span data-ar>أول علامة. الإطلاق في 2027.</span><span data-en>First brand. Launching 2027.</span></span>
+        <span class="name" lang="en">Saloony</span>
+        <p><span data-ar>منصة لخدمات الحلاقة والتجميل في البيت، تبدأ في القاهرة الجديدة.</span><span data-en>A marketplace for at-home grooming and beauty, starting in New Cairo.</span></p>
+        <span class="go"><bdi dir="ltr">saloonyapp.com</bdi></span>
+      </div>
+      <div class="pic"><img src="images/phone.webp" alt=""></div>
+    </a>
+    <div class="next"><span class="ghost-mark" aria-hidden="true"></span><div><strong><span data-ar>العلامة القادمة</span><span data-en>The next brand</span></strong><span data-ar>قيد التطوير. نعلن عنها عند الإطلاق.</span><span data-en>In development. We will announce it at launch.</span></div></div>
+  </div>
+</div></section>
+
+<section class="block how on-dark" id="how">
+  <div class="bg" aria-hidden="true"><img src="images/abstract-l.webp" alt=""></div>
+  <div class="wrap">
+  <div class="head" style="grid-template-columns:minmax(0,760px)">
+    <h2><span data-ar>طريقتنا في العمل</span><span data-en>How we work</span></h2>
+    <p><span data-ar>أربعة مبادئ نلتزم بها في كل منتج نبنيه.</span><span data-en>Four principles we hold to in every product we build.</span></p>
+  </div>
+  <div class="grid">
+    <div><h3><span data-ar>الوضوح أولًا</span><span data-en>Clear first</span></h3><p><span data-ar>نشرح المنتج بكلام بسيط، ونبنيه بحيث يكون استخدامه واضحًا من أول مرة.</span><span data-en>We explain a product in plain words and build it so it is obvious to use.</span></p></div>
+    <div><h3><span data-ar>كل علامة قائمة بذاتها</span><span data-en>Every brand stands alone</span></h3><p><span data-ar>لكل علامة حساباتها وبياناتها وكودها، فتنمو أو تنتقل ملكيتها وحدها.</span><span data-en>Each brand has its own accounts, data and code, so it can grow or change hands on its own.</span></p></div>
+    <div><h3><span data-ar>نطلق ثم نحسّن</span><span data-en>Launch, then improve</span></h3><p><span data-ar>نطلق نسخة تعمل بسرعة، ثم نقيس ونحسّن بناءً على ما يفعله الناس فعلًا.</span><span data-en>We ship a working first version, measure, and improve from what people actually do.</span></p></div>
+    <div><h3><span data-ar>باللغتين من اليوم الأول</span><span data-en>Two languages from day one</span></h3><p><span data-ar>منتجاتنا مصممة لمصر والمنطقة العربية، بالعربية والإنجليزية منذ البداية.</span><span data-en>Made for Egypt and the region, in Arabic and English from the start.</span></p></div>
+  </div>
+</div></section>
+
+<section class="block contact" id="contact"><div class="wrap">
+  <div>
+    <h2><span data-ar>تواصل معنا</span><span data-en>Get in touch</span></h2>
+    <a class="mail" href="mailto:info@lct-eg.com"><bdi dir="ltr">info@lct-eg.com</bdi></a>
+    <p class="reply"><span data-ar>للشراكات والاستفسارات العامة. نرد خلال يومي عمل.</span><span data-en>For partnerships and general enquiries. We reply within two working days.</span></p>
+    <div class="ctas"><a class="btn primary" href="mailto:info@lct-eg.com"><span data-ar>أرسل بريدًا إلكترونيًا</span><span data-en>Send an email</span></a></div>
+  </div>
+  <dl>
+    <div><dt><span data-ar>العنوان</span><span data-en>Address</span></dt><dd><span data-ar>4 عمارات العبور، مكتب B1، الدور السابع، شقة 5، طريق صلاح سالم، مصر الجديدة، القاهرة</span><span data-en>4 El Obour Buildings, Office B1, 7th Floor, Apt. 5, Salah Salem Road, Heliopolis, Cairo, Egypt</span></dd></div>
+    <div><dt><span data-ar>السجل التجاري</span><span data-en>Commercial Register</span></dt><dd><span data-ar>رقم <bdi>314319</bdi>، مكتب استثمار القاهرة</span><span data-en>No. 314319, Cairo Investment Office</span></dd></div>
+    <div><dt><span data-ar>رقم التسجيل الضريبي</span><span data-en>Tax Registration No.</span></dt><dd><bdi dir="ltr">774-155-094</bdi></dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer class="on-dark"><span class="sq" aria-hidden="true"></span><div class="wrap">
+  <div class="fgrid">
+    <div><svg class="logo" viewBox="0 -1 122.98 34" role="img" aria-label="LCT"><path d="M3.530085959885387 32.0V0.0H10.498567335243553V25.810888252149H22.693409742120345V32.0ZM38.372492836676216 32.550143266475644Q35.117478510028654 32.550143266475644 32.504297994269336 31.51862464183381Q29.891117478510026 30.487106017191977 28.057306590257877 28.446991404011463Q26.223495702005728 26.406876790830946 25.214899713467048 23.35816618911175Q24.206303724928365 20.30945558739255 24.206303724928365 16.22922636103152Q24.206303724928365 12.194842406876791 25.214899713467048 9.054441260744987Q26.223495702005728 5.914040114613183 28.057306590257877 3.7822349570200586Q29.891117478510026 1.6504297994269344 32.504297994269336 0.5501432664756454Q35.117478510028654 -0.5501432664756436 38.372492836676216 -0.5501432664756436Q42.81948424068768 -0.5501432664756436 45.70773638968481 1.2607449856733535Q48.59598853868195 3.0716332378223505 50.33810888252149 6.9684813753581665L44.332378223495695 10.08595988538682Q43.69054441260745 8.068767908309457 42.33810888252149 6.853868194842407Q40.985673352435526 5.6389684813753576 38.372492836676216 5.6389684813753576Q35.30085959885387 5.6389684813753576 33.44412607449857 7.633237822349571Q31.587392550143264 9.627507163323784 31.587392550143264 13.432664756446993V18.56733524355301Q31.587392550143264 22.372492836676216 33.44412607449857 24.36676217765043Q35.30085959885387 26.361031518624642 38.372492836676216 26.361031518624642Q40.939828080229226 26.361031518624642 42.4756446991404 24.96275071633238Q44.01146131805157 23.564469914040117 44.74498567335243 21.593123209169054L50.429799426934096 24.893982808022923Q48.64183381088825 28.56160458452722 45.730659025787965 30.55587392550143Q42.81948424068768 32.550143266475644 38.372492836676216 32.550143266475644ZM68.08022922636103 6.189111747851005V32.0H61.11174785100287V6.189111747851005H52.44699140401146V0.0H76.74498567335243V6.189111747851005Z" fill="#F7F8FA"/><rect x="82.98" y="0" width="10" height="10" fill="#E8590C"/>
+</svg><p class="tag">Logic Creative Technologies<br><span data-ar>حلول ذكية، لحياة أسهل.</span><span data-en>Smart solutions. Easier life.</span></p></div>
+    <div><h4><span data-ar>الشركة</span><span data-en>Company</span></h4><ul><li><a href="#work"><span data-ar>ما نقدمه</span><span data-en>What we do</span></a></li><li><a href="#brands"><span data-ar>علاماتنا</span><span data-en>Brands</span></a></li><li><a href="#how"><span data-ar>طريقتنا</span><span data-en>How we work</span></a></li></ul></div>
+    <div><h4><span data-ar>قانوني</span><span data-en>Legal</span></h4><ul><li><a href="#"><span data-ar>سياسة الخصوصية</span><span data-en>Privacy policy</span></a></li><li><a href="#"><span data-ar>الشروط والأحكام</span><span data-en>Terms</span></a></li></ul></div>
+    <div><h4><span data-ar>تواصل</span><span data-en>Contact</span></h4><ul><li><a href="mailto:info@lct-eg.com"><bdi dir="ltr">info@lct-eg.com</bdi></a></li><li><span data-ar>القاهرة، مصر</span><span data-en>Cairo, Egypt</span></li></ul></div>
+  </div>
+  <div class="legalrow">
+    <span><span data-ar>ال سى تى للحلول الرقميه، شركة ذات مسئولية محدودة. سجل تجاري رقم <bdi>314319</bdi>، مكتب استثمار القاهرة. رقم التسجيل الضريبي <bdi dir="ltr">774-155-094</bdi>.</span><span data-en>LCT for Digital Solutions, limited liability company. Commercial Register No. 314319, Cairo Investment Office. Tax Registration No. 774-155-094.</span></span>
+    <span>© 2026 LCT – Logic Creative Technologies</span>
+  </div>
+</div></footer>
+<script>document.getElementById('lang').addEventListener('click',()=>{const h=document.documentElement,en=h.lang==='ar';h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';});</script>
+</body>
+</html>
