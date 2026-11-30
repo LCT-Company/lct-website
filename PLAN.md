@@ -48,14 +48,16 @@ vercel.json
 - **Images:** Astro `<Image>`/`<Picture>` from the PNG originals to AVIF and WebP with `sizes`; hero image eager and high priority, the rest lazy. Every image has empty `alt=""` (decorative) unless it carries meaning.
 
 ## 6. Page content (in order, copy from the design file exactly)
-1. **Header:** logo (light), anchor links (What we do, Brands, How we work, Contact), language switch. Sticky, white with a light blur. On phones: logo, language switch, and a menu button opening a full-screen menu.
-2. **Hero:** H1 "Smart solutions. Easier life." with the orange cursor square; lead paragraph; buttons "Contact us" (primary, Ink) and "See our brands" (secondary, outline); office photograph with the orange square on its outer corner and a small "Cairo, Egypt" chip.
-3. **Facts strip:** Head office, Founded, Legal entity, Languages. Real facts only.
-4. **Two lines of work:** team photograph; two cards: "Products we own" (In progress now) and "Solutions for companies" (After our first launch), each with three tags.
-5. **Brands owned by LCT:** Saloony card (name, one line, link to https://saloonyapp.com, phone photograph) and a dashed "The next brand" card. Do not use Saloony's colours, fonts or logo.
-6. **How we work:** the one Ink section; four principles in a 2x2 grid; the abstract L photograph on the opposite side with a fade toward the text.
-7. **Get in touch:** big `info@lct-eg.com` mailto link, reply line, "Send an email" button; address, Commercial Register and Tax Registration No. in a side column. **No contact form.**
-8. **Footer:** Ink 950; logo (dark), tagline; Company, Legal, Contact columns; legal line; © 2026 LCT – Logic Creative Technologies; the orange square on the top edge.
+1. **Header:** logo, nav (Home, About us, Services, Our brands, Contact), language switch, "Start a project" button. Sticky, white with a light blur. On phones: logo, language switch and a menu button opening a full-screen menu.
+2. **Hero (Home):** H1 "Smart solutions. Easier life." with the orange cursor square; lead line; "Start a project" and "Explore our services" buttons; a stage with the abstract-L photo, a live "Booking agent" WhatsApp card (messages appear once on load) and a "Content plan" card. Below it, the capability row (six items).
+3. **About us:** heading, two paragraphs, the "stays in your name" note; team photo at its native 1168x880 ratio and six facts.
+4. **Services:** three rows, each with copy, four items and a visual built in HTML/CSS (no image files): AI agents (flow diagram with moving pulses), Digital marketing and content (content calendar, Sunday to Thursday), Software, websites and apps (browser and phone frames). Then the dark "Consulting and training" strip.
+5. **How a project runs:** the Ink section, four numbered steps.
+6. **Our brands:** Saloony card (link to https://saloonyapp.com, phone photo at native ratio) and a dashed "More brands in development" card; the line "Saloony is a trademark owned by LCT." Never use Saloony's colours, fonts or logo.
+7. **Contact:** big `info@lct-eg.com` mailto link, reply line, "Send an email" button, social icons (LinkedIn, Instagram, Facebook, X: links are placeholders until the accounts exist; hide any that has no URL at launch); address, legal name, Commercial Register and Tax Registration No. **No contact form.**
+8. **Footer:** Ink 950; logo, tagline; Company, Legal, Follow us columns; legal line; © 2026; the orange square on the top edge.
+
+Every photo frame uses the image's own aspect ratio (team and phone 1168x880, abstract-L 1344x752 cropped square in the hero), so nothing is stretched or awkwardly cut.
 
 Legal details used on the site (already in the design):
 - Legal name: ال سى تى للحلول الرقميه / LCT for Digital Solutions, limited liability company
