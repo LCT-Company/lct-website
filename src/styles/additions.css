@@ -74,3 +74,9 @@ a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
 .toc a{padding-block:11px}
 /* The email inside legal text never breaks at its hyphen. */
 .prose bdi.email{white-space:nowrap}
+
+/* Header links: Ink and medium weight so they read clearly at a glance (founder feedback on the
+   live site, 2026-12-02). The current page keeps its underline and orange square. */
+.nav a{color:var(--ink);font-weight:500}
+/* Text for screen readers only (e.g. "opens in a new tab"). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
