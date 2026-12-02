@@ -1,0 +1,40 @@
+/* Additions to the approved design (see DECISIONS.md). Brand tokens only, logical properties only. */
+
+/* Arabic pages: Latin words (email, "English", brand names) use IBM Plex Sans, not a system font. */
+.lct[data-l=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+
+/* Header: the logo link is a 44px touch target. */
+.top .home-link{display:inline-flex;align-items:center;min-height:44px}
+
+/* Footer: column titles are h2 for a correct heading order, styled as in the design. */
+.fgrid .fh{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:14px;line-height:1.6}
+/* Footer links: 44px touch targets (design had 36px). */
+.fgrid ul{gap:0}
+.fgrid a{min-height:44px}
+/* Arabic minimum text size is 14px. */
+.lct[data-l=ar] .legalrow{font-size:14px}
+
+/* Phone menu: full screen, Ink ground, large links. Opened as a modal <dialog>. */
+.mmenu{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0 var(--pad) 32px;background:var(--ink);color:var(--paper);flex-direction:column;overflow-y:auto}
+.mmenu[open]{display:flex}
+.mmenu::backdrop{background:var(--ink)}
+.mm-top{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid var(--line)}
+.mm-top .logo{height:22px}
+.mm-top .home-link{display:inline-flex;align-items:center;min-height:44px}
+.mm-close{display:grid;place-items:center;width:44px;height:44px;background:none;border:1.5px solid var(--line);color:var(--paper);cursor:pointer}
+.mm-close:hover{border-color:var(--paper)}
+.mm-nav{display:flex;flex-direction:column;padding-block:24px;flex:1}
+.mm-nav a{display:flex;align-items:center;gap:14px;min-height:64px;font-size:32px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--paper);border-bottom:1px solid var(--line)}
+.mm-nav a.on::after{content:"";width:10px;height:10px;background:var(--signal);flex:none}
+.mm-nav a:hover{color:#fff}
+.mm-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mm-mail{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.mm-mail:hover{color:var(--paper)}
+.mmenu .btn.lang{border-color:var(--line);color:var(--paper)}
+.mmenu .btn.lang:hover{border-color:var(--paper)}
+html:has(.mmenu[open]){overflow:hidden}
+@media (min-width:901px){.mmenu[open]{display:none}}
+
+/* Page transitions: a short fade of the main content (off with reduced motion). */
+::view-transition-old(root),::view-transition-new(root){animation-duration:150ms}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+import { t, pathOf, type Lang } from '../i18n';
+import { company } from '../data/company';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.footer;
+---
+<footer class="foot on-dark">
+  <div class="fsq" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <Logo tone="paper" />
+        <p class="tag">{d.site.tagline}</p>
+      </div>
+      <div><h2 class="fh">{f.company}</h2><ul>
+        <li><a href={pathOf('home', lang)}>{d.nav.home}</a></li>
+        <li><a href={pathOf('about', lang)}>{d.nav.about}</a></li>
+        <li><a href={pathOf('services', lang)}>{d.nav.services}</a></li>
+        <li><a href={pathOf('brands', lang)}>{d.nav.brands}</a></li>
+        <li><a href={pathOf('contact', lang)}>{d.nav.contact}</a></li>
+      </ul></div>
+      <div><h2 class="fh">{f.legalTitle}</h2><ul>
+        <li><a href={pathOf('privacy', lang)}>{d.nav.privacy}</a></li>
+        <li><a href={pathOf('terms', lang)}>{d.nav.terms}</a></li>
+      </ul></div>
+      <div><h2 class="fh">{f.touch}</h2><ul>
+        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li class="txt">{f.city}</li>
+      </ul></div>
+    </div>
+    <div class="legalrow">
+      <span>{f.legal.name}{f.comma} {f.legal.form}. {f.legal.cr} <bdi>{company.commercialRegister}</bdi>{f.comma} {f.legal.office}. {f.legal.tax} <bdi>{company.taxRegistration}</bdi>.</span>
+      <span>© <bdi>{company.year}</bdi> {f.copyright}</span>
+    </div>
+  </div>
+</footer>

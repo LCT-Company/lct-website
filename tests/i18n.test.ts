@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { en } from '../src/i18n/en';
 import { ar } from '../src/i18n/ar';
 import { pathOf, dirOf } from '../src/i18n';
+import { company } from '../src/data/company';
 
 /** Every key path in a nested object, e.g. "nav.home". */
 function keys(obj: object, prefix = ''): string[] {
@@ -25,12 +26,11 @@ describe('i18n', () => {
   });
 
   it('writes the legal name and registration numbers exactly', () => {
-    expect(en.footer.legalLine).toContain('LCT for digital solutions');
-    expect(ar.footer.legalLine).toContain('ال سى تى للحلول الرقمية');
-    for (const line of [en.footer.legalLine, ar.footer.legalLine]) {
-      expect(line).toContain('314319');
-      expect(line).toContain('774-155-094');
-    }
+    expect(en.footer.legal.name).toBe('LCT for digital solutions');
+    expect(ar.footer.legal.name).toBe('ال سى تى للحلول الرقمية');
+    expect(company.commercialRegister).toBe('314319');
+    expect(company.taxRegistration).toBe('774-155-094');
+    expect(company.email).toBe('info@lct-eg.com');
   });
 });
 
