@@ -13,6 +13,7 @@ npm install        # also installs the git hooks (secret scan before commit and 
 npm run dev        # local site at http://localhost:4321
 npm test           # unit tests
 npm run build      # type check + static build into dist/
+npm run check:dist # checks the built site: CSP-safe HTML, SEO tags, no Draft note
 npm run preview    # serve dist/ locally
 npm run scan:secrets
 ```
