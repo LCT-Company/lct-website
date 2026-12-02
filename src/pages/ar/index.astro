@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n';
+const lang = 'ar';
+const dict = t(lang);
+---
+<Base lang={lang} page="home" title={dict.titles.home}>
+  <!-- Step 1 smoke page: replaced by the real home page in step 3. -->
+  <section class="phero"><div class="wrap"><div><h1 class="h1">{dict.site.tagline}</h1></div></div></section>
+</Base>

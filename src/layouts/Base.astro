@@ -1,0 +1,55 @@
+---
+import '../styles/fonts.css';
+import '../styles/lct.css';
+import { t, dirOf, pathOf, type Lang, type PageKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description?: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+const dict = t(lang);
+const dir = dirOf(lang);
+const site = Astro.site ?? new URL('https://lct-eg.com');
+const abs = (p: string) => new URL(p, site).href;
+const enUrl = abs(pathOf(page, 'en'));
+const arUrl = abs(pathOf(page, 'ar'));
+const canonical = lang === 'ar' ? arUrl : enUrl;
+const indexable = page !== '404';
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#14213D" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {indexable && <link rel="canonical" href={canonical} />}
+    {indexable && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {indexable && <link rel="alternate" hreflang="ar" href={arUrl} />}
+    {indexable && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+    {!indexable && <meta name="robots" content="noindex" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="lct" data-l={lang} dir={dir} lang={lang}>
+      <a class="skip" href="#main">{dict.site.skip}</a>
+      <slot name="header" />
+      <main id="main">
+        <slot />
+      </main>
+      <slot name="footer" />
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  body { margin: 0; }
+</style>
