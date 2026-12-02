@@ -4,6 +4,7 @@ Short log of what we chose and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | On phones (600 px and below) the CTA band square is 64 px and the AI agent box is 28% wide with an 8 px corner square | Founder's phone test: the orange squares covered the English CTA headings and the "AI agent" title |
 | 2026-12-02 | The team photo on Home and About is replaced by a people-free workspace photo (navy wall, laptop, orange notebook), made with Canva AI and chosen by the founder | Founder feedback: the old photo looked fake and not Egyptian. A real photo of the office can replace it later |
 | 2026-12-02 | Header links are Ink at weight 500 (the design had Slate at 400) | Founder feedback on the live site: the links looked faint |
 | 2026-12-02 | "Get directions" opens Google Maps in a new tab (`rel="noopener noreferrer"`, screen-reader note in both languages) | Visitors keep the contact page open; founder agreed |
