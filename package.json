@@ -22,7 +22,7 @@
     "@secretlint/secretlint-rule-preset-recommend": "^9.3.4",
     "secretlint": "^9.3.4",
     "simple-git-hooks": "^2.14.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vitest": "^3.2.7"
   },
   "simple-git-hooks": {
