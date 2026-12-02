@@ -14,3 +14,8 @@ Company website for LCT (Logic Creative Technologies), https://lct-eg.com. The f
 - The repo is `LCT-Company/lct-website` (public). `design/` is the reference, not part of the site; do not delete it.
 - Do not edit anything inside `D:\New folder\LCT\`; it is read-only for you.
 - Talk to the founder in Egyptian Arabic. Keep code, commits and docs in English.
+
+## Engineering checks
+- Follow the founder's build-fundamentals rules: plan first, small commits with clear messages, a branch and pull request per step, no secrets anywhere.
+- Before every push: `npm run scan:secrets` and `npm test` (the git hooks run them). CI must pass before merge.
+- Record decisions in `DECISIONS.md` and anything deferred in `TODO.md`. Nothing in `TODO.md` may be open at launch.

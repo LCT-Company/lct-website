@@ -5,3 +5,6 @@ dist/
 .env*
 .DS_Store
 Thumbs.db
+*.pem
+*.key
+*.p12

@@ -1,25 +1,48 @@
 # lct-website
 
-Company website for **LCT (Logic Creative Technologies)** at https://lct-eg.com.
+Company website for **LCT (Logic Creative Technologies)** at https://lct-eg.com. Static site built with Astro, hosted on Vercel.
 
-The design was approved on 2026-12-01. This repo holds it as the reference; Claude Code builds the site from it by following `PLAN.md` and `CLAUDE.md`.
+The design was approved on 2026-12-01 and lives in `design/` as the reference (not part of the built site). The build follows `PLAN.md` and `CLAUDE.md`.
+
+## Run it
+
+Needs Node.js 22.
+
+```
+npm install        # also installs the git hooks (secret scan before commit and push)
+npm run dev        # local site at http://localhost:4321
+npm test           # unit tests
+npm run build      # type check + static build into dist/
+npm run preview    # serve dist/ locally
+npm run scan:secrets
+```
+
+## Environment variables
+
+None. The site has no server, no API keys and no secrets. If one is ever needed, it goes in Vercel's environment settings, never in the repo (`.env*` is git-ignored).
+
+## Safety checks
+
+| Where | What runs |
+|---|---|
+| Before every commit (git hook) | Secret scan (secretlint) |
+| Before every push (git hook) | Secret scan and tests |
+| Every pull request and push to `main` (GitHub Actions, `.github/workflows/ci.yml`) | Secret scan of files and of the full git history (gitleaks), dependency audit, tests, type check, build |
+| Weekly (Dependabot) | Dependency and GitHub Actions updates |
+
+## Deploy
+
+Vercel builds `main` automatically once the project is connected (PLAN.md section 11). Pull requests get preview URLs. Roll back from the Vercel dashboard (Deployments, then Promote a previous one).
+
+## Repo map
 
 | Path | Contents |
 |---|---|
-| `design/pages/` | The approved design: Home, About us, Services, Our brands, Contact, Privacy, Terms (open `index.html`; the language button switches English and Arabic) |
-| `design/screenshots/` | Every page at 1440px and 390px, English and Arabic |
-| `design/images/` | Photographs (PNG originals and WebP copies) |
-| `design/fonts/` | Fonts used by the design files |
+| `src/` | The site: `i18n/` strings, `layouts/`, `components/`, `pages/` (English) and `pages/ar/` (Arabic), `styles/`, `assets/images/` |
+| `public/` | Favicons and other files served as-is |
+| `tests/` | Unit tests (Vitest) |
+| `design/` | Approved design: pages, screenshots, images, fonts |
 | `brand/` | Logos, favicon set, design tokens |
-| `PLAN.md` | The build plan, including the Apple and Google verification checklist |
-| `CLAUDE.md` | Rules for Claude Code |
-
-## Start the build with Claude Code
-
-```
-Clone LCT-Company/lct-website (or open it if already cloned).
-Read PLAN.md and CLAUDE.md fully, open the pages in design/pages and look at design/screenshots,
-then build the site step by step following the plan.
-Stop before Vercel and DNS and show me the preview and screenshots.
-Talk to me in Egyptian Arabic. I do every login myself; never ask me for passwords or codes.
-```
+| `PLAN.md` | Build plan and the Apple/Google verification checklist |
+| `DECISIONS.md` | What we chose and why |
+| `TODO.md` | Pre-launch list |
