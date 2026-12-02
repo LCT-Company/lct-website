@@ -1,0 +1,46 @@
+---
+import { t as dict, pathOf, type Lang } from '../../i18n';
+import DraftNote from '../DraftNote.astro';
+import { markEmail } from '../../lib/email';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict(lang);
+const site = d.site;
+const s = d.terms;
+---
+<section class="phero"><div class="wrap">
+  <div>
+    <nav class="crumb" aria-label={site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i>{s.termsOfUse}</nav>
+    <h1>{s.termsOfUse}</h1>
+  </div>
+  <p class="lead">{s.simpleTermsForUsing}</p>
+</div></section>
+
+<section class="block tight"><div class="wrap doc">
+  <nav class="toc" aria-label={s.onThisPage}>
+    <b>{s.onThisPage}</b>
+    <a href="#t1">{s.aboutTheseTerms}</a>
+    <a href="#t2">{s.usingTheWebsite}</a>
+    <a href="#t3">{s.intellectualProperty}</a>
+    <a href="#t4">{s.linksToOtherSites}</a>
+    <a href="#t5">{s.limitsOfLiability}</a>
+    <a href="#t6">{s.governingLaw}</a>
+  </nav>
+  <article class="prose">
+    <DraftNote text={s.draftNeedsReviewBy} />
+    <h2 id="t1">{s.aboutTheseTerms}</h2>
+    <p set:html={markEmail(s.thisWebsiteIsOwned)} />
+    <h2 id="t2">{s.usingTheWebsite}</h2>
+    <p>{s.theWebsiteSContent}</p>
+    <h2 id="t3">{s.intellectualProperty}</h2>
+    <p>{s.theLctNameAnd}</p>
+    <h2 id="t4">{s.linksToOtherSites}</h2>
+    <p>{s.theWebsiteMayLink}</p>
+    <h2 id="t5">{s.limitsOfLiability}</h2>
+    <p>{s.weWorkToKeep}</p>
+    <h2 id="t6">{s.governingLaw}</h2>
+    <p set:html={markEmail(s.theseTermsAreGoverned)} />
+    <p class="upd"><Fragment set:html={s.lastUpdatedDecember2026} /></p>
+  </article>
+</div></section>

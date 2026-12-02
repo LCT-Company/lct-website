@@ -1,0 +1,20 @@
+---
+// 404 page: the page hero with "Page not found" and a link home (PLAN.md section 5).
+import { t as dict, pathOf, type Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict(lang);
+const site = d.site;
+const s = d.notFound;
+---
+<section class="phero"><div class="wrap">
+  <div>
+    <nav class="crumb" aria-label={site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i><bdi>404</bdi></nav>
+    <h1>{s.pageNotFound}<span class="cur" aria-hidden="true"></span></h1>
+  </div>
+  <div>
+    <p class="lead">{s.lead}</p>
+    <div class="ctas"><a class="btn primary" href={pathOf('home', lang)}>{s.backHome}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+  </div>
+</div></section>

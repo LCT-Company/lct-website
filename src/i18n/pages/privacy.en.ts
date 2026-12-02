@@ -1,0 +1,22 @@
+// Strings for the privacy page, copied word for word from design/pages/privacy.html.
+export default {
+  home: "Home",
+  privacyPolicy: "Privacy policy",
+  inShortThisWebsite: "In short: this website uses no cookies and no tracking, and collects nothing from you except what you choose to send us by email.",
+  onThisPage: "On this page",
+  whoWeAre: "Who we are",
+  whatThisWebsiteCollects: "What this website collects",
+  emailsYouSendUs: "Emails you send us",
+  ourBrandsAndApps: "Our brands and apps",
+  yourRights: "Your rights",
+  changes: "Changes",
+  draftNeedsReviewBy: "Draft. Needs review by the company's lawyer. This note is removed before launch.",
+  thisWebsiteIsOwned: "This website is owned by LCT for digital solutions, a limited liability company, Commercial Register No. 314319, Cairo Investment Office, at 4 El Obour Buildings, Office B1, 7th Floor, Apt. 5, Salah Salem, Heliopolis, Cairo, Egypt. Contact: info@lct-eg.com.",
+  theWebsiteUsesNo: "The website uses no cookies, no analytics or tracking tools, and has no forms that collect data.",
+  ourHostingProviderVercel: "Our hosting provider (Vercel) keeps standard server logs, such as IP address, browser type and time of visit, only to keep the website secure and running.",
+  ifYouEmailUs: "If you email us, we use your name, email address and message only to reply and handle your request. We do not sell your data, and we do not share it with anyone unless the law requires it.",
+  eachBrandOwnedBy: "Each brand owned by LCT, such as Saloony, has its own privacy policy, published inside its app and on its website when it launches.",
+  youCanAskTo: "You can ask to see, correct or delete any data we hold about you by emailing info@lct-eg.com.",
+  ifWeChangeThis: "If we change this policy, we will publish the new version here and update its date.",
+  lastUpdatedDecember2026: "Last updated: December 2026",
+};
