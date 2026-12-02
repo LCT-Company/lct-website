@@ -21,6 +21,7 @@ export const ar: Dict = {
     mainNav: 'التنقل الرئيسي',
     switchTo: 'English',
     startProject: 'ابدأ مشروعك',
+    opensNewTab: ' (يفتح في علامة تبويب جديدة)',
   },
   nav: {
     home: 'الرئيسية',
