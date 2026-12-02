@@ -19,6 +19,7 @@ export const en = {
     mainNav: 'Main',
     switchTo: 'العربية',
     startProject: 'Start a project',
+    opensNewTab: ' (opens in a new tab)',
   },
   nav: {
     home: 'Home',

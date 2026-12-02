@@ -4,6 +4,9 @@ Short log of what we chose and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | The team photo on Home and About is replaced by a people-free workspace photo (navy wall, laptop, orange notebook), made with Canva AI and chosen by the founder | Founder feedback: the old photo looked fake and not Egyptian. A real photo of the office can replace it later |
+| 2026-12-02 | Header links are Ink at weight 500 (the design had Slate at 400) | Founder feedback on the live site: the links looked faint |
+| 2026-12-02 | "Get directions" opens Google Maps in a new tab (`rel="noopener noreferrer"`, screen-reader note in both languages) | Visitors keep the contact page open; founder agreed |
 | 2026-12-02 | CSS is inlined into each page; the body and heading font files of the page's language are preloaded; the first photo on About and Our brands loads eagerly | Pre-deploy QA: Lighthouse mobile was 86–98, held back by one render-blocking stylesheet and a lazy first photo. After the change every page scores 95–99 on mobile and 100 on desktop (measured with compression, as Vercel serves it) |
 | 2026-12-02 | Security headers and the CSP from PLAN.md section 10 live in `vercel.json`, unchanged; `www.lct-eg.com` redirects to `lct-eg.com` there too | The CSP needed no exceptions: Astro is set to never inline scripts (`assetsInlineLimit: 0`), and a browser test with these headers showed no blocked script, style or font on all 16 pages |
 | 2026-12-02 | `npm run check:dist` checks the built site in CI: no inline scripts or event handlers, no files from other sites, a description, OG image and `lang`/`dir` on every page, no Draft note | Catches a change that would break the CSP or SEO before it is merged |
