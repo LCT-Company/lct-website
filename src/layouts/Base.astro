@@ -7,6 +7,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { t, dirOf, pathOf, type Lang, type PageKey } from '../i18n';
 import { descriptionOf, organizationJsonLd } from '../lib/seo';
+import latin400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import latin700 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
+import arabic400 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
+import arabic700 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -27,6 +31,9 @@ const indexable = page !== '404';
 const ogImage = abs(`/og-${lang}.png`);
 const ogLocale = lang === 'ar' ? 'ar_EG' : 'en_US';
 const ogAltLocale = lang === 'ar' ? 'en_US' : 'ar_EG';
+// The two font files the first screen needs (body 400, headings 700), fetched early
+// so text does not jump when the font arrives.
+const preloadFonts = lang === 'ar' ? [arabic400, arabic700] : [latin400, latin700];
 const jsonLd = page === 'home' ? JSON.stringify(organizationJsonLd()) : null;
 ---
 <!doctype html>
@@ -37,6 +44,7 @@ const jsonLd = page === 'home' ? JSON.stringify(organizationJsonLd()) : null;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#14213D" />
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
