@@ -1,3 +1,4 @@
+import services from './pages/services.en';
 import contact from './pages/contact.en';
 import brands from './pages/brands.en';
 import about from './pages/about.en';
@@ -41,6 +42,7 @@ export const en = {
     copyright: 'LCT – Logic Creative Technologies',
   },
   home,
+  services,
   contact,
   brands,
   about,

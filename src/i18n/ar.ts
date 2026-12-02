@@ -1,3 +1,4 @@
+import services from './pages/services.ar';
 import contact from './pages/contact.ar';
 import brands from './pages/brands.ar';
 import about from './pages/about.ar';
@@ -43,6 +44,7 @@ export const ar: Dict = {
     copyright: 'LCT – Logic Creative Technologies',
   },
   home,
+  services,
   contact,
   brands,
   about,
