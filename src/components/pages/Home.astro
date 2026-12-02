@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import { t as dict, pathOf, type Lang } from '../../i18n';
 import { company } from '../../data/company';
 import abstractL from '../../assets/images/abstract-l.png';
-import team from '../../assets/images/team.png';
+import workspace from '../../assets/images/workspace.png';
 import phone from '../../assets/images/phone.png';
 
 interface Props { lang: Lang }
@@ -66,7 +66,7 @@ const s = dict(lang).home;
     <a class="link" href={pathOf('about', lang)}>{s.moreAboutLct}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a>
   </div>
   <figure>
-    <div class="ratio-team"><Picture src={team} alt="" formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" /></div>
+    <div class="ratio-team"><Picture src={workspace} alt="" formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" /></div>
     <dl class="facts">
       <div><dt>{s.founded}</dt><dd><bdi>{company.year}</bdi></dd></div>
       <div><dt>{s.headOffice}</dt><dd>{s.cairoEgypt}</dd></div>

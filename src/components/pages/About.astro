@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import { t as dict, pathOf, type Lang } from '../../i18n';
 import { company } from '../../data/company';
-import team from '../../assets/images/team.png';
+import workspace from '../../assets/images/workspace.png';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,7 +20,7 @@ const s = d.about;
 
 <section class="block"><div class="wrap about">
   <figure>
-    <div class="ratio-team"><Picture src={team} alt="" formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" loading="eager" /></div>
+    <div class="ratio-team"><Picture src={workspace} alt="" formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" loading="eager" /></div>
   </figure>
   <div class="txt">
     <div class="kicker"><span class="sqm"></span>{s.whoWeAre}</div>
