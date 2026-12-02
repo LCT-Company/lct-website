@@ -1,9 +1,13 @@
+import contact from './pages/contact.ar';
+import brands from './pages/brands.ar';
+import about from './pages/about.ar';
 import home from './pages/home.ar';
 import type { Dict } from './index';
 
 // كل نصوص الموقع بالعربية، منقولة حرفيًا من design/pages.
 export const ar: Dict = {
   site: {
+    breadcrumb: 'مسار التنقل',
     name: 'LCT',
     tagline: 'حلول ذكية، لحياة أسهل.',
     skip: 'تخطَّ إلى المحتوى',
@@ -39,6 +43,9 @@ export const ar: Dict = {
     copyright: 'LCT – Logic Creative Technologies',
   },
   home,
+  contact,
+  brands,
+  about,
   titles: {
     home: 'LCT | حلول ذكية، لحياة أسهل.',
     about: 'من نحن | LCT',

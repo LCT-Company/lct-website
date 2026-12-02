@@ -1,0 +1,67 @@
+---
+import { Picture } from 'astro:assets';
+import { t as dict, pathOf, type Lang } from '../../i18n';
+import { company } from '../../data/company';
+import officeMap from '../../assets/images/office-map.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict(lang);
+const site = d.site;
+const s = d.contact;
+---
+<section class="phero"><div class="wrap">
+  <div>
+    <nav class="crumb" aria-label={site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i>{s.contact}</nav>
+    <h1>{s.contactUs}</h1>
+  </div>
+  <p class="lead">{s.emailIsTheFastest}</p>
+</div></section>
+
+<section class="block contact"><div class="wrap">
+  <div>
+    <div class="kicker"><span class="sqm"></span>{s.writeToUs}</div>
+    <a class="mail" href={`mailto:${company.email}`} style="margin-top: 0">{company.email}</a>
+    <p class="reply">{s.tellUsAboutYour}</p>
+    <div class="ctas"><a class="btn primary" href={`mailto:${company.email}`}>{s.sendAnEmail}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+  </div>
+  <dl>
+    <div><dt>{s.legalName}</dt><dd>{s.lctForDigitalSolutions}</dd></div>
+    <div><dt>{s.address}</dt><dd>{s.n4ElObourBuildings}</dd></div>
+    <div><dt>{s.commercialRegisterNo}</dt><dd><bdi>{company.commercialRegister}</bdi></dd></div>
+    <div><dt>{s.taxRegistrationNo}</dt><dd><bdi>{company.taxRegistration}</bdi></dd></div>
+  </dl>
+</div></section>
+
+<section class="block tight paper"><div class="wrap">
+  <h2 class="h3">{s.chooseWhatYourMessage}</h2>
+  <div class="ways" style="margin-top: 32px">
+    <a class="way" href={`mailto:${company.email}?subject=New%20project`}>
+      <span class="ico sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h7M9 16h5"></path></svg></span>
+      <span class="val">{s.aNewProject}</span>
+      <span class="lbl">{s.aiAgentsMarketingOr}</span>
+      <span class="link">{s.writeToUs2}</span>
+    </a>
+    <a class="way" href={`mailto:${company.email}?subject=Partnership`}>
+      <span class="ico sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4-4 5 3 5-3 4 4-9 8z"></path><path d="M7 8l5 3 5-3"></path></svg></span>
+      <span class="val">{s.aPartnershipOrNew}</span>
+      <span class="lbl">{s.aProductIdeaYou}</span>
+      <span class="link">{s.writeToUs2}</span>
+    </a>
+    <a class="way" href={`mailto:${company.email}?subject=Question`}>
+      <span class="ico sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H8l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg></span>
+      <span class="val">{s.aGeneralQuestion}</span>
+      <span class="lbl">{s.anythingElseYouWant}</span>
+      <span class="link">{s.writeToUs2}</span>
+    </a>
+  </div>
+</div></section>
+
+<section class="block tight"><div class="wrap">
+  <div class="head" style="margin-bottom: 32px">
+    <h2 class="h3">{s.ourOffice}</h2>
+    <p class="sub">{s.heliopolisCairoVisitsBy}</p>
+  </div>
+  <div class="mapimg"><Picture src={officeMap} alt={s.mapAlt} formats={["avif","webp"]} widths={[480,800,1200,1440]} sizes="(max-width: 1280px) 100vw, 1184px" /><div class="pin" aria-hidden="true"><i></i><span>LCT</span></div><span class="credit">© OpenStreetMap contributors</span></div>
+  <div class="ctas" style="margin-top: 20px"><a class="link" href="https://maps.app.goo.gl/A37PvntYMMDzw6JT6" rel="noopener">{s.getDirections}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div></section>

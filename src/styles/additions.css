@@ -54,3 +54,8 @@ html:has(.mmenu[open]){overflow:hidden}
 
 /* Phone hero (approved): a shorter photo so "What we do" comes sooner. The ad card is already hidden under 600px. */
 @media (max-width:600px){.stage .photo{aspect-ratio:16/9}}
+
+/* Breadcrumb "Home" link: 44px touch area without moving anything (padding cancelled by margin). */
+.crumb a{display:inline-flex;align-items:center;padding-block:11px;margin-block:-11px}
+/* The big email on Contact: at least 44px tall on phones. */
+.mail{min-height:44px}
