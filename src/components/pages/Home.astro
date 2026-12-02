@@ -1,0 +1,152 @@
+---
+import { Picture } from 'astro:assets';
+import { t as dict, pathOf, type Lang } from '../../i18n';
+import { company } from '../../data/company';
+import abstractL from '../../assets/images/abstract-l.png';
+import team from '../../assets/images/team.png';
+import phone from '../../assets/images/phone.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = dict(lang).home;
+---
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><Fragment set:html={s.smartSolutionsEasierLife} /><span class="cur" aria-hidden="true"></span></h1>
+      <p class="lead">{s.lctIsATechnology}</p>
+      <div class="ctas">
+        <a class="btn primary" href={pathOf('contact', lang)}>{s.startAProject}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a>
+        <a class="btn ghost" href={pathOf('services', lang)}>{s.exploreOurServices}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="sq"></div>
+      <div class="photo"><Picture src={abstractL} alt="" formats={["avif","webp"]} widths={[480,720,1000,1344]} sizes="(max-width: 900px) 100vw, 46vw" loading="eager" fetchpriority="high" /></div>
+      <div class="adp">
+        <div class="adp-h"><span class="av"><Picture src={phone} alt="" formats={["avif","webp"]} widths={[96]} sizes="48px" /></span><div><b>Saloony</b><small>{s.sponsored}</small></div><span class="more">···</span></div>
+        <p class="adp-t">{s.groomingAtHomeBooked}</p>
+        <div class="adp-img"><Picture src={phone} alt="" formats={["avif","webp"]} widths={[320,560]} sizes="280px" /></div>
+        <div class="adp-cta"><span>saloony</span><b>{s.bookNow}</b></div>
+        <div class="adp-run"><span class="dot"></span><span class="chip">Meta</span><span class="chip">TikTok</span><span class="chip">Google</span></div>
+      </div>
+      <div class="wa">
+        <div class="wa-h"><span class="av"></span><div><b>{s.bookingAgent}</b><small><i></i>{s.online}</small></div><span class="tag2">AI · WhatsApp</span></div>
+        <div class="wa-b">
+          <span class="wa-day">{s.today}</span>
+          <div class="msg in">{s.chatIn1}<em>6:02 PM</em></div>
+          <div class="msg out">{s.chatOut}<em>6:02 PM <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5.5l2.6 2.6L9 2.5M6.5 8.1L12 2.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></em></div>
+          <div class="msg in">{s.chatIn2}<em>6:03 PM</em></div>
+        </div>
+        <div class="wa-f">
+          <div><span class="ok"><svg viewBox="0 0 10 10"><path d="M1.5 5.2l2.2 2.2L8.5 2.6" fill="none" stroke="#fff" stroke-width="1.6"></path></svg></span>{s.bookedAndCalendarUpdated}</div>
+          <div><span class="ok"><svg viewBox="0 0 10 10"><path d="M1.5 5.2l2.2 2.2L8.5 2.6" fill="none" stroke="#fff" stroke-width="1.6"></path></svg></span>{s.confirmationSentToThe}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caps"><div class="wrap">
+    <ul>
+      <li>{s.aiAgents}</li>
+      <li>{s.automation}</li>
+      <li>{s.paidAds}</li>
+      <li>{s.adCreative}</li>
+      <li>{s.websites}</li>
+      <li>{s.mobileApps}</li>
+      <li>{s.consultingAndTraining}</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="block"><div class="wrap about">
+  <div class="txt">
+    <h2 class="h2"><Fragment set:html={s.weBuildForClients} /></h2>
+    <p class="ink">{s.weWorkOnTwo}</p>
+    <p>{s.runningOurOwnProducts}</p>
+    <a class="link" href={pathOf('about', lang)}>{s.moreAboutLct}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a>
+  </div>
+  <figure>
+    <div class="ratio-team"><Picture src={team} alt="" formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" /></div>
+    <dl class="facts">
+      <div><dt>{s.founded}</dt><dd><bdi>{company.year}</bdi></dd></div>
+      <div><dt>{s.headOffice}</dt><dd>{s.cairoEgypt}</dd></div>
+      <div><dt>{s.firstBrand}</dt><dd>Saloony</dd></div>
+    </dl>
+  </figure>
+</div></section>
+
+<section class="block paper"><div class="wrap">
+  <div class="head">
+    <h2 class="h2">{s.whatWeDo}</h2>
+    <p class="sub">{s.fourPracticesUnderOne}</p>
+  </div>
+  <div class="sindex">
+    <a class="srow" href={pathOf('services', lang, 'ai')}>
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"></circle><circle cx="19" cy="5" r="2"></circle><circle cx="19" cy="19" r="2"></circle><rect x="9" y="9" width="6" height="6"></rect><path d="M7 12h2M15 11l2.6-4.6M15 13l2.6 4.6"></path></svg></span>
+      <h3>{s.aiAgentsAndAi}</h3>
+      <div><p>{s.agentsThatAnswerCustomers}</p>
+        <div class="tags"><span class="chip">WhatsApp</span><span class="chip">{s.websiteChat}</span><span class="chip">{s.automation2}</span></div></div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M11 4l5 5-5 5"></path></svg></span>
+    </a>
+    <a class="srow" href={pathOf('services', lang, 'marketing')}>
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l8 4.5v-13L7 10H3z"></path><path d="M18.5 9a4 4 0 0 1 0 6"></path><path d="M7 14l1.6 5.5h3L10.4 15"></path></svg></span>
+      <h3>{s.digitalMarketingAndCreative}</h3>
+      <div><p>{s.wePlanCampaignsRun}</p>
+        <div class="tags"><span class="chip">Meta</span><span class="chip">TikTok</span><span class="chip">Google</span></div></div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M11 4l5 5-5 5"></path></svg></span>
+    </a>
+    <a class="srow" href={pathOf('services', lang, 'web')}>
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12"></rect><path d="M2.5 7.5h15"></path><rect x="15" y="9.5" width="6.5" height="11" fill="#fff"></rect><path d="M17.5 18h1.5"></path></svg></span>
+      <h3>{s.buildingWebsitesAndApps}</h3>
+      <div><p>{s.companyWebsitesLandingPages}</p>
+        <div class="tags"><span class="chip">{s.websites2}</span><span class="chip">iOS</span><span class="chip">Android</span></div></div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M11 4l5 5-5 5"></path></svg></span>
+    </a>
+    <a class="srow" href={pathOf('services', lang, 'consulting')}>
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="11"></rect><path d="M8 20l4-5 4 5M7 8h6M7 11h9"></path></svg></span>
+      <h3>{s.consultingAndTraining}</h3>
+      <div><p>{s.digitalTransformationAdviceAnd}</p>
+        <div class="tags"><span class="chip">{s.workshops}</span><span class="chip">{s.teamTraining}</span></div></div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9h12M11 4l5 5-5 5"></path></svg></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head">
+    <h2 class="h2">{s.ourBrands}</h2>
+    <p class="sub">{s.lctBuildsAndOwns}</p>
+  </div>
+  <div class="brands">
+    <a class="saloony" href={pathOf('brands', lang)}>
+      <div class="txt">
+        <div class="meta"><span class="pill"><i></i><Fragment set:html={s.launching2027} /></span><span class="pill">{s.newCairo}</span></div>
+        <div class="bname">Saloony</div>
+        <p>{s.atHomeGroomingAnd}</p>
+        <span class="go link">{s.aboutSaloony}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></span>
+      </div>
+      <div class="pic"><Picture src={phone} alt={s.saloonyAlt} formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
+    </a>
+    <div class="next">
+      <div class="ghostmark" aria-hidden="true"></div>
+      <h3>{s.moreBrandsInDevelopment}</h3>
+      <p>{s.weAreWorkingOn}</p>
+      <a class="link" href={pathOf('contact', lang)}>{s.partnerWithUs}</a>
+    </div>
+  </div>
+  <p class="legalnote">{s.saloonyIsATrademark}</p>
+</div></section>
+
+<section class="band on-dark">
+  <div class="bsq" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h2>{s.haveAProjectIn}</h2>
+      <p>{s.tellUsWhatYou}</p>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href={pathOf('contact', lang)}>{s.startAProject}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a>
+      <a class="btn" href={`mailto:${company.email}`}>{company.email}</a>
+    </div>
+  </div>
+</section>

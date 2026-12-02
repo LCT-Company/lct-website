@@ -1,3 +1,4 @@
+import home from './pages/home.ar';
 import type { Dict } from './index';
 
 // كل نصوص الموقع بالعربية، منقولة حرفيًا من design/pages.
@@ -37,6 +38,7 @@ export const ar: Dict = {
     comma: '،',
     copyright: 'LCT – Logic Creative Technologies',
   },
+  home,
   titles: {
     home: 'LCT | حلول ذكية، لحياة أسهل.',
     about: 'من نحن | LCT',
