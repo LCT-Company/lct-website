@@ -6,7 +6,9 @@ export default defineConfig({
   site: 'https://lct-eg.com',
   output: 'static',
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // CSS goes inline into each page (the CSP allows inline styles), so the first paint
+  // does not wait for a stylesheet request (Lighthouse, mobile).
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       // English at the root, Arabic under /ar/; each URL lists its other-language version.

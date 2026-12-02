@@ -4,6 +4,7 @@ Short log of what we chose and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | CSS is inlined into each page; the body and heading font files of the page's language are preloaded; the first photo on About and Our brands loads eagerly | Pre-deploy QA: Lighthouse mobile was 86–98, held back by one render-blocking stylesheet and a lazy first photo. After the change every page scores 95–99 on mobile and 100 on desktop (measured with compression, as Vercel serves it) |
 | 2026-12-02 | Security headers and the CSP from PLAN.md section 10 live in `vercel.json`, unchanged; `www.lct-eg.com` redirects to `lct-eg.com` there too | The CSP needed no exceptions: Astro is set to never inline scripts (`assetsInlineLimit: 0`), and a browser test with these headers showed no blocked script, style or font on all 16 pages |
 | 2026-12-02 | `npm run check:dist` checks the built site in CI: no inline scripts or event handlers, no files from other sites, a description, OG image and `lang`/`dir` on every page, no Draft note | Catches a change that would break the CSP or SEO before it is merged |
 | 2026-12-02 | Missing URLs under `/ar/` show the English 404, whose language button leads to the Arabic 404 | Vercel serves one 404 page for a static site; a second one needs legacy `routes`, which cannot be combined with `headers` and `redirects` |
