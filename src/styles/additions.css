@@ -59,3 +59,6 @@ html:has(.mmenu[open]){overflow:hidden}
 .crumb a{display:inline-flex;align-items:center;padding-block:11px;margin-block:-11px}
 /* The big email on Contact: at least 44px tall on phones. */
 .mail{min-height:44px}
+
+/* Services jump links: 44px touch targets (design had 40px). */
+.jump a{min-height:44px}
