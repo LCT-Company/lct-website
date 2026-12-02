@@ -1,0 +1,32 @@
+{
+  "name": "lct-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "scan:secrets": "secretlint \"**/*\"",
+    "prepare": "simple-git-hooks"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@secretlint/secretlint-rule-preset-recommend": "^9.3.4",
+    "secretlint": "^9.3.4",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^6.0.3",
+    "vitest": "^3.2.7"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run scan:secrets",
+    "pre-push": "npm run scan:secrets && npm test"
+  }
+}
