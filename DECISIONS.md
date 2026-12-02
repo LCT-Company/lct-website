@@ -4,6 +4,10 @@ Short log of what we chose and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | Page strings live in `src/i18n/pages/<page>.<lang>.ts`, extracted from the design with `scripts/extract-design.py` | Copy stays word for word with the design; no retyping. The Arabic table must have every English key (type-checked and tested) |
+| 2026-12-02 | Photos go through Astro `<Picture>` (AVIF and WebP, responsive widths); the hero photo loads eagerly with high priority, the rest lazily | Performance target Lighthouse 95+ on mobile |
+| 2026-12-02 | Hero WhatsApp chat: Egyptian Arabic on Arabic pages, English on English pages, left to right | Founder approved; visitors who read English understand the example |
+| 2026-12-02 | Text links with arrows are 44 px tall; the phone hero photo is 16:9 | Touch targets; founder approved a shorter phone hero |
 | 2026-12-02 | Phone menu is a native modal `<dialog>` (Ink, full screen, five pages, email, language) | Focus is trapped and Escape closes it without extra code; focus returns to the menu button |
 | 2026-12-02 | Page transitions with Astro's `ClientRouter` (150 ms fade); the language link does a full reload | Smooth navigation; a full reload keeps `lang` and `dir` swaps simple. Reduced motion turns the fade off |
 | 2026-12-02 | Footer column titles are `h2` (styled like the design's `h4`), footer links are 44 px tall, the Arabic legal line is 14 px | Accessibility review: heading order, touch targets, minimum Arabic text size |

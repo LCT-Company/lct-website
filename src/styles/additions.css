@@ -38,3 +38,19 @@ html:has(.mmenu[open]){overflow:hidden}
 /* Page transitions: a short fade of the main content (off with reduced motion). */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:150ms}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Home "What we do" rows on phones: the description sits under the title, in the second column.
+   The approved screenshots show the titles pushed off screen; this is the fix the founder approved. */
+@media (max-width:900px){.srow>div{grid-column:2}}
+
+/* Photos rendered by Astro <Picture>: the <picture> fills its frame like the design's <img>. */
+.lct picture{display:block;width:100%;height:100%}
+
+/* Text links with an arrow ("More about LCT", "Partner with us"): 44px touch target, same look. */
+.link{min-height:44px}
+
+/* Hero chat on English pages is in English (approved), so it reads left to right in IBM Plex Sans. */
+.lct[data-l=en] .wa-b{direction:ltr;font-family:"IBM Plex Sans",sans-serif}
+
+/* Phone hero (approved): a shorter photo so "What we do" comes sooner. The ad card is already hidden under 600px. */
+@media (max-width:600px){.stage .photo{aspect-ratio:16/9}}

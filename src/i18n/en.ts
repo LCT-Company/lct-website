@@ -1,3 +1,4 @@
+import home from './pages/home.en';
 // Every English string on the site, copied word for word from design/pages.
 export const en = {
   site: {
@@ -35,6 +36,7 @@ export const en = {
     comma: ',',
     copyright: 'LCT – Logic Creative Technologies',
   },
+  home,
   titles: {
     home: 'LCT | Smart solutions. Easier life.',
     about: 'About us | LCT',
