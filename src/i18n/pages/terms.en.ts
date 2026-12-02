@@ -1,0 +1,21 @@
+// Strings for the terms page, copied word for word from design/pages/terms.html.
+export default {
+  home: "Home",
+  termsOfUse: "Terms of use",
+  simpleTermsForUsing: "Simple terms for using lct-eg.com. Our services themselves are provided under separate written contracts.",
+  onThisPage: "On this page",
+  aboutTheseTerms: "About these terms",
+  usingTheWebsite: "Using the website",
+  intellectualProperty: "Intellectual property",
+  linksToOtherSites: "Links to other sites",
+  limitsOfLiability: "Limits of liability",
+  governingLaw: "Governing law",
+  draftNeedsReviewBy: "Draft. Needs review by the company's lawyer. This note is removed before launch.",
+  thisWebsiteIsOwned: "This website is owned and operated by LCT for digital solutions, a limited liability company, Commercial Register No. 314319. By using the website you agree to these terms.",
+  theWebsiteSContent: "The website's content is for information about the company only and is not a binding offer. Any service we provide is covered by a separate written contract that sets its scope and price.",
+  theLctNameAnd: "The LCT name and logo, the Saloony trademark, and the content of this website are owned by LCT. They may not be copied or used without written permission.",
+  theWebsiteMayLink: "The website may link to other sites, including our brands' sites. Each site has its own terms and privacy policy.",
+  weWorkToKeep: "We work to keep the information on the website accurate, but it is provided as it is. The company is not responsible for decisions made on the basis of it alone.",
+  theseTermsAreGoverned: "These terms are governed by the laws of the Arab Republic of Egypt. Questions about them: info@lct-eg.com.",
+  lastUpdatedDecember2026: "Last updated: December 2026",
+};

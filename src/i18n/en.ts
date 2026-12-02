@@ -1,3 +1,6 @@
+import privacy from './pages/privacy.en';
+import terms from './pages/terms.en';
+import notFound from './pages/notFound.en';
 import services from './pages/services.en';
 import contact from './pages/contact.en';
 import brands from './pages/brands.en';
@@ -43,6 +46,9 @@ export const en = {
   },
   home,
   services,
+  privacy,
+  terms,
+  notFound,
   contact,
   brands,
   about,
@@ -54,5 +60,6 @@ export const en = {
     contact: 'Contact | LCT',
     privacy: 'Privacy policy | LCT',
     terms: 'Terms of use | LCT',
+    notFound: 'Page not found | LCT',
   },
 } as const;

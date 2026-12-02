@@ -62,3 +62,15 @@ html:has(.mmenu[open]){overflow:hidden}
 
 /* Services jump links: 44px touch targets (design had 40px). */
 .jump a{min-height:44px}
+
+/* Contact "ways" cards respond like the service rows (approved 2026-12-02): the card's
+   border darkens and its "Write to us" link draws its underline, on hover and on keyboard focus. */
+a.way{transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+a.way:hover,a.way:focus-visible{border-color:var(--ink)}
+a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
+@media (prefers-reduced-motion:reduce){a.way:hover{transform:none}}
+
+/* Privacy and Terms: table-of-contents links get a 44px tap target. */
+.toc a{padding-block:11px}
+/* The email inside legal text never breaks at its hyphen. */
+.prose bdi.email{white-space:nowrap}

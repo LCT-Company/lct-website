@@ -1,3 +1,6 @@
+import privacy from './pages/privacy.ar';
+import terms from './pages/terms.ar';
+import notFound from './pages/notFound.ar';
 import services from './pages/services.ar';
 import contact from './pages/contact.ar';
 import brands from './pages/brands.ar';
@@ -45,6 +48,9 @@ export const ar: Dict = {
   },
   home,
   services,
+  privacy,
+  terms,
+  notFound,
   contact,
   brands,
   about,
@@ -56,5 +62,6 @@ export const ar: Dict = {
     contact: 'تواصل معنا | LCT',
     privacy: 'سياسة الخصوصية | LCT',
     terms: 'شروط الاستخدام | LCT',
+    notFound: 'الصفحة غير موجودة | LCT',
   },
 };

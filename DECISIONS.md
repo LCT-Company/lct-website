@@ -4,6 +4,11 @@ Short log of what we chose and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-02 | The "Draft" note on Privacy and Terms shows only in `npm run dev` and on Vercel preview deployments, never in a production build (`src/lib/draft.ts`, tested) | Founder: build with the current text, but the note must never be visible on the live site. Previews still show the text is waiting for the lawyer |
+| 2026-12-02 | 404 page in both languages: page hero with "Page not found", the cursor square and a button home; `noindex` | Not in the design; built as PLAN.md section 5 describes. Copy is new and needs the founder's OK |
+| 2026-12-02 | OG images (1200×630, Ink, logo, tagline, orange square) are rendered by `scripts/make-og.mjs` into `public/` and committed | Static files, no build-time service. The tagline is read from `src/i18n`, so re-run the script if it changes |
+| 2026-12-02 | Contact cards: on hover or keyboard focus the border turns Ink and the "Write to us" link draws its underline | Founder approved "hover like the service rows"; keyboard users get the same signal |
+| 2026-12-02 | Table-of-contents links on Privacy and Terms are 44 px tall; the email inside legal text is kept in one piece (`<bdi>`, no break) | Touch targets; in Arabic the address broke at its hyphen |
 | 2026-12-02 | Page strings live in `src/i18n/pages/<page>.<lang>.ts`, extracted from the design with `scripts/extract-design.py` | Copy stays word for word with the design; no retyping. The Arabic table must have every English key (type-checked and tested) |
 | 2026-12-02 | Photos go through Astro `<Picture>` (AVIF and WebP, responsive widths); the hero photo loads eagerly with high priority, the rest lazily | Performance target Lighthouse 95+ on mobile |
 | 2026-12-02 | Hero WhatsApp chat: Egyptian Arabic on Arabic pages, English on English pages, left to right | Founder approved; visitors who read English understand the example |

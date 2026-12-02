@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Terms from '../../components/pages/Terms.astro';
+import { t } from '../../i18n';
+const lang = 'ar';
+---
+<Base lang={lang} page="terms" title={t(lang).titles.terms}>
+  <Terms lang={lang} />
+</Base>
