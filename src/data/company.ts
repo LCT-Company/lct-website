@@ -5,4 +5,11 @@ export const company = {
   commercialRegister: '314319',
   taxRegistration: '774-155-094',
   year: '2026',
+  foundingDate: '2026-10',
+  // Structured address for search engines (JSON-LD). The visible address text is in src/i18n.
+  address: {
+    streetAddress: '4 El Obour Buildings, Office B1, 7th Floor, Apt. 5, Salah Salem, Heliopolis',
+    addressLocality: 'Cairo',
+    addressCountry: 'EG',
+  },
 } as const;
