@@ -8,7 +8,7 @@ import re, sys, json, pathlib
 
 page, out = sys.argv[1], pathlib.Path(sys.argv[2])
 html = pathlib.Path(f'design/pages/{page}.html').read_text()
-main = re.search(r'<main id="main">(.*)</main>', html, re.S).group(1)
+main = re.search(r'<main(?: id="main")?>(.*)</main>', html, re.S).group(1)
 
 pair = re.compile(r'<span data-ar(?:="")?>(.*?)</span><span data-en(?:="")?>(.*?)</span>', re.S)
 en, ar, used = {}, {}, set()

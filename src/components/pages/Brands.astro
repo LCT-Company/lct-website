@@ -1,0 +1,59 @@
+---
+import { Picture } from 'astro:assets';
+import { t as dict, pathOf, type Lang } from '../../i18n';
+import { company } from '../../data/company';
+import phone from '../../assets/images/phone.png';
+import Logo from '../Logo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict(lang);
+const site = d.site;
+const s = d.brands;
+---
+<section class="phero"><div class="wrap">
+  <div>
+    <nav class="crumb" aria-label={site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i>{s.ourBrands}</nav>
+    <h1><Fragment set:html={s.brandsWeBuildAnd} /></h1>
+  </div>
+  <p class="lead">{s.eachBrandFacesIts}</p>
+</div></section>
+
+<section class="block"><div class="wrap feature">
+  <div>
+    <div class="meta"><span class="pill"><i></i><Fragment set:html={s.launching2027} /></span><span class="pill">{s.ourFirstBrand}</span></div>
+    <div class="bname">Saloony</div>
+    <p class="sub" style="margin-top: 20px">{s.anAtHomeGrooming}</p>
+    <dl class="spec">
+      <div><dt>{s.category}</dt><dd>{s.atHomeGroomingAnd}</dd></div>
+      <div><dt>{s.area}</dt><dd>{s.newCairo}</dd></div>
+      <div><dt>{s.platforms}</dt><dd>iOS, Android, Web</dd></div>
+      <div><dt>{s.status}</dt><dd>{s.inDevelopment}</dd></div>
+    </dl>
+    <div class="owner">
+      <Logo />
+      <span>{s.saloonyIsATrademark}</span>
+    </div>
+  </div>
+  <figure><div class="ratio-phone"><Picture src={phone} alt={s.saloonyAlt} formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" /></div></figure>
+</div></section>
+
+<section class="block paper"><div class="wrap">
+  <div class="head">
+    <h2 class="h2">{s.whatComesNext}</h2>
+    <p class="sub">{s.weAreWorkingOn}</p>
+  </div>
+  <div class="tracks">
+    <div class="next">
+      <div class="ghostmark" aria-hidden="true"></div>
+      <h3>{s.moreBrandsInDevelopment}</h3>
+      <p>{s.weWillAnnounceThem}</p>
+    </div>
+    <div class="track">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4-4 5 3 5-3 4 4-9 8z"></path><path d="M7 8l5 3 5-3"></path></svg></span>
+      <h3>{s.haveAnIdeaLet}</h3>
+      <p>{s.ifYouHaveA}</p>
+      <div class="meta"><a class="link" href={pathOf('contact', lang)}>{s.partnerWithUs}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+    </div>
+  </div>
+</div></section>

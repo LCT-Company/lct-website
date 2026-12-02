@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/pages/Contact.astro';
+import { t } from '../../i18n';
+const lang = 'ar';
+---
+<Base lang={lang} page="contact" title={t(lang).titles.contact}>
+  <Contact lang={lang} />
+</Base>

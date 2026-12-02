@@ -1,7 +1,11 @@
+import contact from './pages/contact.en';
+import brands from './pages/brands.en';
+import about from './pages/about.en';
 import home from './pages/home.en';
 // Every English string on the site, copied word for word from design/pages.
 export const en = {
   site: {
+    breadcrumb: 'Breadcrumb',
     name: 'LCT',
     tagline: 'Smart solutions. Easier life.',
     skip: 'Skip to content',
@@ -37,6 +41,9 @@ export const en = {
     copyright: 'LCT – Logic Creative Technologies',
   },
   home,
+  contact,
+  brands,
+  about,
   titles: {
     home: 'LCT | Smart solutions. Easier life.',
     about: 'About us | LCT',
