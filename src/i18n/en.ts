@@ -22,11 +22,17 @@ export const en = {
   },
   footer: {
     company: 'Company',
-    legal: 'Legal',
+    legalTitle: 'Legal',
     touch: 'Get in touch',
     city: 'Heliopolis, Cairo, Egypt',
-    legalLine:
-      'LCT for digital solutions, limited liability company. Commercial Register No. 314319, Cairo Investment Office. Tax Registration No. 774-155-094.',
+    legal: {
+      name: 'LCT for digital solutions',
+      form: 'limited liability company',
+      cr: 'Commercial Register No.',
+      office: 'Cairo Investment Office',
+      tax: 'Tax Registration No.',
+    },
+    comma: ',',
     copyright: 'LCT – Logic Creative Technologies',
   },
   titles: {
