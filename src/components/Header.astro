@@ -18,7 +18,7 @@ const current = (key: PageKey) => (key === page ? 'page' : undefined);
 ---
 <header class="top">
   <div class="wrap">
-    <a class="home-link" href={pathOf('home', lang)} aria-label={d.site.homeLabel}><Logo /></a>
+    <a class="home-link" href={pathOf('home', lang)} aria-label={d.site.homeLabel}><Logo decorative /></a>
     <nav class="nav" aria-label={d.site.mainNav}>
       {items.map((i) => (
         <a class:list={{ on: i.key === page }} href={pathOf(i.key, lang)} aria-current={current(i.key)}>{i.label}</a>
@@ -36,7 +36,7 @@ const current = (key: PageKey) => (key === page ? 'page' : undefined);
 
 <dialog class="mmenu on-dark" id="mmenu" aria-label={d.site.menu}>
   <div class="mm-top">
-    <a class="home-link" href={pathOf('home', lang)} aria-label={d.site.homeLabel}><Logo tone="paper" /></a>
+    <a class="home-link" href={pathOf('home', lang)} aria-label={d.site.homeLabel}><Logo tone="paper" decorative /></a>
     <button class="mm-close" type="button" aria-label={d.site.closeMenu} data-menu-close>
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2"></path></svg>
     </button>
