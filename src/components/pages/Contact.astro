@@ -36,19 +36,19 @@ const s = d.contact;
 <section class="block tight paper"><div class="wrap">
   <h2 class="h3">{s.chooseWhatYourMessage}</h2>
   <div class="ways" style="margin-top: 32px">
-    <a class="way" href={`mailto:${company.email}?subject=New%20project`}>
+    <a class="way" href={`mailto:${company.email}?subject=${encodeURIComponent(s.subjectProject)}`}>
       <span class="ico sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h7M9 16h5"></path></svg></span>
       <span class="val">{s.aNewProject}</span>
       <span class="lbl">{s.aiAgentsMarketingOr}</span>
       <span class="link">{s.writeToUs2}</span>
     </a>
-    <a class="way" href={`mailto:${company.email}?subject=Partnership`}>
+    <a class="way" href={`mailto:${company.email}?subject=${encodeURIComponent(s.subjectPartnership)}`}>
       <span class="ico sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4-4 5 3 5-3 4 4-9 8z"></path><path d="M7 8l5 3 5-3"></path></svg></span>
       <span class="val">{s.aPartnershipOrNew}</span>
       <span class="lbl">{s.aProductIdeaYou}</span>
       <span class="link">{s.writeToUs2}</span>
     </a>
-    <a class="way" href={`mailto:${company.email}?subject=Question`}>
+    <a class="way" href={`mailto:${company.email}?subject=${encodeURIComponent(s.subjectQuestion)}`}>
       <span class="ico sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H8l-5 4z"></path><path d="M8 10h8M8 13h5"></path></svg></span>
       <span class="val">{s.aGeneralQuestion}</span>
       <span class="lbl">{s.anythingElseYouWant}</span>

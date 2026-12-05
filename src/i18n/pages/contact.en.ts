@@ -25,4 +25,7 @@ export default {
   heliopolisCairoVisitsBy: "Heliopolis, Cairo. Visits by appointment, arranged by email.",
   getDirections: "Get directions",
   mapAlt: "Map showing the LCT office on Salah Salem, Heliopolis",
+  subjectProject: "New project",
+  subjectPartnership: "Partnership",
+  subjectQuestion: "Question",
 } as const;
