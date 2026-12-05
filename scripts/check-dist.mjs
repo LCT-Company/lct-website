@@ -29,11 +29,16 @@ for (const page of pages) {
   must(/<meta name="description" content="[^"]{40,}"/.test(html), page, 'has no meta description');
   must(/<meta property="og:image" content="https:\/\/lct-eg\.com\/og-(en|ar)\.png"/.test(html), page, 'has no og:image');
   must(/<html lang="(en|ar)" dir="(ltr|rtl)"/.test(html), page, 'has no lang and dir on <html>');
+  must(([...html.matchAll(/<h1\b/g)]).length === 1, page, 'does not have exactly one <h1>');
   must(!/Draft\. Needs review|مسودة، تحتاج مراجعة/.test(html), page, 'shows the Draft note in a production build');
 }
 
 for (const f of ['robots.txt', 'sitemap-index.xml', 'og-en.png', 'og-ar.png', '404.html']) {
   must(existsSync(join(dist, f)), f, 'is missing');
+}
+for (const f of ['favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
+  const buf = readFileSync(join(dist, f));
+  must(!buf.includes(Buffer.from('c2pa')), f, 'contains embedded C2PA provenance metadata');
 }
 
 if (problems.length) {

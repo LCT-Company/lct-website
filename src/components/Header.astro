@@ -64,8 +64,11 @@ const current = (key: PageKey) => (key === page ? 'page' : undefined);
     dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('close', () => open.focus());
     // Close if the screen grows past the phone layout while the menu is open.
-    matchMedia('(min-width: 901px)').addEventListener('change', (e) => e.matches && dialog.open && dialog.close());
   }
+  matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
+    const dialog = document.getElementById('mmenu') as HTMLDialogElement | null;
+    if (e.matches && dialog?.open) dialog.close();
+  });
   setupMenu();
   document.addEventListener('astro:page-load', setupMenu);
 </script>

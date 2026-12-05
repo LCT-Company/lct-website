@@ -28,9 +28,33 @@ describe('i18n', () => {
   it('writes the legal name and registration numbers exactly', () => {
     expect(en.footer.legal.name).toBe('LCT for digital solutions');
     expect(ar.footer.legal.name).toBe('ال سى تى للحلول الرقمية');
+    expect(en.about.lctForDigitalSolutions).toBe(en.footer.legal.name);
+    expect(ar.about.lctForDigitalSolutions).toBe(ar.footer.legal.name);
+    expect(en.contact.lctForDigitalSolutions).toBe(en.footer.legal.name);
+    expect(ar.contact.lctForDigitalSolutions).toBe(ar.footer.legal.name);
     expect(company.commercialRegister).toBe('314319');
     expect(company.taxRegistration).toBe('774-155-094');
     expect(company.email).toBe('info@lct-eg.com');
+    for (const s of [
+      en.about.n314319CairoInvestmentOffice,
+      ar.about.n314319CairoInvestmentOffice,
+      en.privacy.thisWebsiteIsOwned,
+      ar.privacy.thisWebsiteIsOwned,
+      en.terms.thisWebsiteIsOwned,
+      ar.terms.thisWebsiteIsOwned,
+    ]) {
+      expect(s).toContain(company.commercialRegister);
+    }
+    for (const s of [
+      en.privacy.thisWebsiteIsOwned,
+      ar.privacy.thisWebsiteIsOwned,
+      en.privacy.youCanAskTo,
+      ar.privacy.youCanAskTo,
+      en.terms.theseTermsAreGoverned,
+      ar.terms.theseTermsAreGoverned,
+    ]) {
+      expect(s).toContain(company.email);
+    }
   });
 });
 
