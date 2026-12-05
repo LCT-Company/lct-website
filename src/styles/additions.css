@@ -14,12 +14,13 @@
 /* Arabic minimum text size is 14px. */
 .lct[data-l=ar] .legalrow{font-size:14px}
 
-/* Phone menu: full screen, Ink ground, large links. Opened as a modal <dialog>. */
+/* Phone menu: full screen, Ink ground, large links. Opened as a modal <dialog>.
+   Matches the 76px header height and 26px logo on tablets (601–900px) and 64px / 22px on phones. */
 .mmenu{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0 var(--pad) 32px;background:var(--ink);color:var(--paper);flex-direction:column;overflow-y:auto}
 .mmenu[open]{display:flex}
 .mmenu::backdrop{background:var(--ink)}
-.mm-top{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid var(--line)}
-.mm-top .logo{height:22px}
+.mm-top{display:flex;align-items:center;justify-content:space-between;height:76px;border-bottom:1px solid var(--line)}
+.mm-top .logo{height:26px}
 .mm-top .home-link{display:inline-flex;align-items:center;min-height:44px}
 .mm-close{display:grid;place-items:center;width:44px;height:44px;background:none;border:1.5px solid var(--line);color:var(--paper);cursor:pointer}
 .mm-close:hover{border-color:var(--paper)}
@@ -37,7 +38,11 @@ html:has(.mmenu[open]){overflow:hidden}
 
 /* Page transitions: a short fade of the main content (off with reduced motion). */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:150ms}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  /* SVG <animateMotion> pulses are not stopped by CSS animation:none; hide the moving squares. */
+  .flow .pulse{display:none}
+}
 
 /* Home "What we do" rows on phones: the description sits under the title, in the second column.
    The approved screenshots show the titles pushed off screen; this is the fix the founder approved. */
@@ -60,8 +65,15 @@ html:has(.mmenu[open]){overflow:hidden}
 /* The big email on Contact: at least 44px tall on phones. */
 .mail{min-height:44px}
 
-/* Services jump links: 44px touch targets (design had 40px). */
-.jump a{min-height:44px}
+/* Services jump links: 44px touch targets (design had 40px), vertically centred. */
+.phero .jump a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Consulting strip heading is an h2 (peer of the three service h2s), styled like the design's h3. */
+.extra h2{font-size:22px;font-weight:600}
+
+/* Minimum readable text sizes (PLAN.md section 8): 13px in English, 14px in Arabic on content elements. */
+.srow .chip{font-size:13px}
+.lct[data-l=ar] .srow .chip,.lct[data-l=ar] .pill,.lct[data-l=ar] .toc b{font-size:14px}
 
 /* Contact "ways" cards respond like the service rows (approved 2026-12-02): the card's
    border darkens and its "Write to us" link draws its underline, on hover and on keyboard focus. */
@@ -86,6 +98,8 @@ a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
 /* Phones: keep the orange squares off the text (founder's phone test, 2026-12-02), and keep the
    AI flow's side nodes clear of the central AI agent box down to 360px. */
 @media (max-width:600px){
+  .mm-top{height:64px}
+  .mm-top .logo{height:22px}
   .lct [id]{scroll-margin-top:84px}
   .node.in{inset-inline-start:2%}
   .node.out{inset-inline-end:2%}

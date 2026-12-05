@@ -27,6 +27,9 @@ const ar: { [K in keyof typeof en]: string } = {
   heliopolisCairoVisitsBy: "مصر الجديدة، القاهرة. الزيارات بموعد مسبق عبر البريد.",
   getDirections: "احصل على الاتجاهات",
   mapAlt: "خريطة توضح مقر LCT في صلاح سالم، مصر الجديدة",
+  subjectProject: "مشروع جديد · New project",
+  subjectPartnership: "شراكة · Partnership",
+  subjectQuestion: "سؤال عام · Question",
 };
 
 export default ar;
