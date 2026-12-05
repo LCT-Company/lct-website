@@ -8,13 +8,15 @@ const { lang } = Astro.props;
 const d = dict(lang);
 const site = d.site;
 const s = d.terms;
+const domain = 'lct-eg.com';
+const [leadBefore, leadAfter] = s.simpleTermsForUsing.split(domain);
 ---
 <section class="phero"><div class="wrap">
   <div>
     <nav class="crumb" aria-label={site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i>{s.termsOfUse}</nav>
     <h1>{s.termsOfUse}</h1>
   </div>
-  <p class="lead">{s.simpleTermsForUsing}</p>
+  <p class="lead">{leadBefore}<bdi class="email">{domain}</bdi>{leadAfter}</p>
 </div></section>
 
 <section class="block tight"><div class="wrap doc">
