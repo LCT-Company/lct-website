@@ -1,7 +1,0 @@
----
-// The orange "Draft" note on Privacy and Terms. Hidden in production builds (see src/lib/draft.ts).
-import { draftNoteVisible } from '../lib/draft';
-interface Props { text: string }
-const { text } = Astro.props;
----
-{draftNoteVisible() && <div class="draft"><span class="sqm"></span>{text}</div>}

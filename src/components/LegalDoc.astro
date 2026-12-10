@@ -1,0 +1,42 @@
+---
+// The numbered sections of the Privacy policy and the Terms of use, with their "On this page" list.
+import type { LegalSection } from '../i18n/legal';
+import { legalHtml } from '../lib/legal';
+
+interface Props { onThisPage: string; sections: LegalSection[]; updated: string }
+const { onThisPage, sections, updated } = Astro.props;
+const lead = (label?: string) => (label ? `<strong>${legalHtml(label)}</strong> ` : '');
+---
+<nav class="toc" aria-label={onThisPage}>
+  <b>{onThisPage}</b>
+  {sections.map((s, i) => <a href={`#${s.id}`}>{i + 1}. {s.title}</a>)}
+</nav>
+<article class="prose legal">
+  {sections.map((s, i) => (
+    <Fragment>
+      <h2 id={s.id}>{i + 1}. {s.title}</h2>
+      {s.blocks.map((b) =>
+        b.kind === 'p' ? (
+          <p set:html={lead(b.label) + legalHtml(b.text ?? '')} />
+        ) : b.kind === 'ol' ? (
+          <ol>
+            {(b.items ?? []).map((it) => (
+              <li>
+                <Fragment set:html={lead(it.label) + legalHtml(it.text)} />
+                {it.sub && <ol>{it.sub.map((x) => <li set:html={legalHtml(x)} />)}</ol>}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div class="tbl">
+            <table>
+              <thead><tr>{(b.head ?? []).map((h) => <th scope="col" set:html={legalHtml(h)} />)}</tr></thead>
+              <tbody>{(b.rows ?? []).map((r) => <tr>{r.map((c) => <td set:html={legalHtml(c)} />)}</tr>)}</tbody>
+            </table>
+          </div>
+        ),
+      )}
+    </Fragment>
+  ))}
+  <p class="upd">{updated}</p>
+</article>
