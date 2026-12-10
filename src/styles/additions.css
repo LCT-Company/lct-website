@@ -111,8 +111,9 @@ a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
 }
 
 /* Privacy and Terms (approved text, 2026-12-10): numbered lists, nested lists, bold lead-ins,
-   and tables that scroll sideways on phones instead of squeezing. The long "On this page" list
-   scrolls inside itself on short desktop screens. */
+   and a table that turns into one card per row on phones, each cell under its column name.
+   On desktop the "On this page" list is tighter (mouse, not touch) and scrolls inside itself on
+   short screens. */
 .prose ol{padding-inline-start:22px}
 .prose ol ol{margin-top:4px}
 .prose li>ol>li{font-size:16px;margin-top:8px}
@@ -121,4 +122,14 @@ a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
 .prose table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
 .prose th,.prose td{border:1px solid var(--rule);padding:10px 12px;text-align:start;vertical-align:top;color:#2B3650}
 .prose th{background:var(--paper);color:var(--ink);font-weight:600}
-@media (min-width:901px){.toc{max-height:calc(100vh - 140px);overflow-y:auto}}
+@media (min-width:901px){.toc{max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:thin}}
+@media (min-width:901px) and (pointer:fine){.toc a{padding-block:6px}}
+@media (max-width:600px){
+  .prose table{min-width:0;border:0}
+  .prose table,.prose tbody,.prose tr,.prose td{display:block;width:100%}
+  .prose thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .prose tr{border:1px solid var(--rule);margin-top:12px}
+  .prose td{border:0;border-top:1px solid var(--rule)}
+  .prose td:first-child{border-top:0;background:var(--paper);color:var(--ink);font-weight:600}
+  .prose td+td::before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--slate)}
+}

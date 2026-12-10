@@ -31,7 +31,7 @@ const lead = (label?: string) => (label ? `<strong>${legalHtml(label)}</strong> 
           <div class="tbl">
             <table>
               <thead><tr>{(b.head ?? []).map((h) => <th scope="col" set:html={legalHtml(h)} />)}</tr></thead>
-              <tbody>{(b.rows ?? []).map((r) => <tr>{r.map((c) => <td set:html={legalHtml(c)} />)}</tr>)}</tbody>
+              <tbody>{(b.rows ?? []).map((r) => <tr>{r.map((c, j) => <td data-label={(b.head ?? [])[j]} set:html={legalHtml(c)} />)}</tr>)}</tbody>
             </table>
           </div>
         ),
