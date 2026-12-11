@@ -1,7 +1,6 @@
 ---
 import { t as dict, pathOf, type Lang } from '../../i18n';
-import DraftNote from '../DraftNote.astro';
-import { markEmail } from '../../lib/email';
+import LegalDoc from '../LegalDoc.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,30 +17,5 @@ const s = d.privacy;
 </div></section>
 
 <section class="block tight"><div class="wrap doc">
-  <nav class="toc" aria-label={s.onThisPage}>
-    <b>{s.onThisPage}</b>
-    <a href="#p1">{s.whoWeAre}</a>
-    <a href="#p2">{s.whatThisWebsiteCollects}</a>
-    <a href="#p3">{s.emailsYouSendUs}</a>
-    <a href="#p4">{s.ourBrandsAndApps}</a>
-    <a href="#p5">{s.yourRights}</a>
-    <a href="#p6">{s.changes}</a>
-  </nav>
-  <article class="prose">
-    <DraftNote text={s.draftNeedsReviewBy} />
-    <h2 id="p1">{s.whoWeAre}</h2>
-    <p set:html={markEmail(s.thisWebsiteIsOwned)} />
-    <h2 id="p2">{s.whatThisWebsiteCollects}</h2>
-    <p>{s.theWebsiteUsesNo}</p>
-    <p>{s.ourHostingProviderVercel}</p>
-    <h2 id="p3">{s.emailsYouSendUs}</h2>
-    <p>{s.ifYouEmailUs}</p>
-    <h2 id="p4">{s.ourBrandsAndApps}</h2>
-    <p>{s.eachBrandOwnedBy}</p>
-    <h2 id="p5">{s.yourRights}</h2>
-    <p set:html={markEmail(s.youCanAskTo)} />
-    <h2 id="p6">{s.changes}</h2>
-    <p>{s.ifWeChangeThis}</p>
-    <p class="upd"><Fragment set:html={s.lastUpdatedDecember2026} /></p>
-  </article>
+  <LegalDoc onThisPage={s.onThisPage} sections={s.sections} updated={s.updated} />
 </div></section>

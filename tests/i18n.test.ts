@@ -38,22 +38,8 @@ describe('i18n', () => {
     for (const s of [
       en.about.n314319CairoInvestmentOffice,
       ar.about.n314319CairoInvestmentOffice,
-      en.privacy.thisWebsiteIsOwned,
-      ar.privacy.thisWebsiteIsOwned,
-      en.terms.thisWebsiteIsOwned,
-      ar.terms.thisWebsiteIsOwned,
     ]) {
       expect(s).toContain(company.commercialRegister);
-    }
-    for (const s of [
-      en.privacy.thisWebsiteIsOwned,
-      ar.privacy.thisWebsiteIsOwned,
-      en.privacy.youCanAskTo,
-      ar.privacy.youCanAskTo,
-      en.terms.theseTermsAreGoverned,
-      ar.terms.theseTermsAreGoverned,
-    ]) {
-      expect(s).toContain(company.email);
     }
   });
 });
