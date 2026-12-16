@@ -242,7 +242,7 @@ const terms: TermsPage = {
               "text": "These Terms are governed by and construed in accordance with the laws of the Arab Republic of Egypt."
             },
             {
-              "text": "The Cairo Economic Court shall have jurisdiction over any dispute arising from or relating to these Terms, unless the law vests jurisdiction in another court."
+              "text": "The competent courts of Cairo, including the Economic Court where it has jurisdiction, shall have jurisdiction over any dispute arising from or relating to these Terms."
             }
           ]
         }
