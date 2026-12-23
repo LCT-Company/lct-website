@@ -1,0 +1,20 @@
+---
+import { t as dict, pathOf, type Lang } from '../../i18n';
+import LegalDoc from '../LegalDoc.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict(lang);
+const s = d.appPrivacy;
+---
+<section class="phero"><div class="wrap">
+  <div>
+    <nav class="crumb" aria-label={d.site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i><a href={pathOf('app', lang)}>{s.app}</a><i></i>{s.privacyPolicy}</nav>
+    <h1>{s.heading}</h1>
+  </div>
+  <p class="lead">{s.lead}</p>
+</div></section>
+
+<section class="block tight"><div class="wrap doc">
+  <LegalDoc onThisPage={s.onThisPage} sections={s.sections} updated={s.updated} />
+</div></section>

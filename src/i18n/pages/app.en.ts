@@ -1,0 +1,20 @@
+// Home page of the Expenses Tracker app.
+export default {
+  home: 'Home',
+  name: 'Expenses Tracker',
+  lead: 'Log what you spend in a tap or two, and see how much you can still spend until your next salary. Everything is kept in a Google Sheet in your own Google Drive.',
+  whatItDoes: 'What the app does.',
+  forAndroid: 'For Android phones, in Arabic and English.',
+  logQuickly: 'Log quickly',
+  logQuicklyText: 'Add an expense, income or a debt payment, for today or an earlier day.',
+  bankMessages: 'Bank messages, if you allow it',
+  bankMessagesText: 'The app can read messages from banks and wallets on your phone, record the transaction, and ask you what it was for.',
+  whereYouStand: 'See where you stand',
+  whereYouStandText: 'Your accounts, budget, debts, instalments and assets in one place.',
+  yourData: 'Your data stays yours',
+  yourDataText: 'The app has no server of its own. It uses your Google account only to make, read and update your expenses sheet.',
+  privacyTitle: 'How the app handles your data.',
+  privacyText: 'What it reads, where it is kept, and how to delete it.',
+  readPolicy: 'Read the privacy policy',
+  madeBy: 'Made by LCT for digital solutions. Contact: info@lct-eg.com',
+} as const;

@@ -50,6 +50,8 @@ describe('pathOf', () => {
     expect(pathOf('home', 'ar')).toBe('/ar/');
     expect(pathOf('about', 'en')).toBe('/about');
     expect(pathOf('about', 'ar')).toBe('/ar/about');
+    expect(pathOf('app', 'en')).toBe('/expenses-tracker');
+    expect(pathOf('appPrivacy', 'ar')).toBe('/ar/expenses-tracker/privacy');
     expect(pathOf('services', 'ar', 'ai')).toBe('/ar/services#ai');
   });
 

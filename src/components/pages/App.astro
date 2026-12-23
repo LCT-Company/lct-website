@@ -1,0 +1,46 @@
+---
+import { t as dict, pathOf, type Lang } from '../../i18n';
+import { legalHtml } from '../../lib/legal';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dict(lang);
+const s = d.app;
+const features = [
+  { title: s.logQuickly, text: s.logQuicklyText },
+  { title: s.bankMessages, text: s.bankMessagesText },
+  { title: s.whereYouStand, text: s.whereYouStandText },
+  { title: s.yourData, text: s.yourDataText },
+];
+---
+<section class="phero"><div class="wrap">
+  <div>
+    <nav class="crumb" aria-label={d.site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i>{s.name}</nav>
+    <h1>{s.name}</h1>
+  </div>
+  <p class="lead">{s.lead}</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head">
+    <h2 class="h2">{s.whatItDoes}</h2>
+    <p class="sub">{s.forAndroid}</p>
+  </div>
+  <div class="faq">
+    {features.map((f) => <div class="qa"><h3>{f.title}</h3><p>{f.text}</p></div>)}
+  </div>
+  <p class="legalnote" set:html={legalHtml(s.madeBy)} />
+</div></section>
+
+<section class="band on-dark">
+  <div class="bsq" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h2>{s.privacyTitle}</h2>
+      <p>{s.privacyText}</p>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href={pathOf('appPrivacy', lang)}>{s.readPolicy}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a>
+    </div>
+  </div>
+</section>

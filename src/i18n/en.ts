@@ -6,6 +6,8 @@ import contact from './pages/contact.en';
 import brands from './pages/brands.en';
 import about from './pages/about.en';
 import home from './pages/home.en';
+import app from './pages/app.en';
+import appPrivacy from './pages/appPrivacy.en';
 // Every English string on the site, copied word for word from design/pages.
 export const en = {
   site: {
@@ -53,6 +55,8 @@ export const en = {
   contact,
   brands,
   about,
+  app,
+  appPrivacy,
   titles: {
     home: 'LCT | AI agents, websites, apps and digital marketing in Cairo',
     about: 'About us: a technology company from Cairo | LCT',
@@ -61,6 +65,8 @@ export const en = {
     contact: 'Contact us: email and office in Heliopolis, Cairo | LCT',
     privacy: 'Privacy policy | LCT',
     terms: 'Terms of use | LCT',
+    app: 'Expenses Tracker: an expenses app for Android | LCT',
+    appPrivacy: 'Expenses Tracker privacy policy | LCT',
     notFound: 'Page not found | LCT',
   },
 } as const;

@@ -30,6 +30,15 @@ describe('legalHtml', () => {
     );
   });
 
+  it('turns [words](https://…) into a link, and nothing else', () => {
+    expect(legalHtml('See [the policy](https://example.com/a?b=1).')).toBe(
+      'See <a href="https://example.com/a?b=1">the policy</a>.',
+    );
+    for (const s of ['[x](javascript:alert(1))', '[x](http://example.com)', '[x](https://a" onclick="b)']) {
+      expect(legalHtml(s)).not.toContain('<a ');
+    }
+  });
+
   it('leaves plain text unchanged', () => {
     expect(legalHtml('No address here.')).toBe('No address here.');
   });
@@ -56,5 +65,34 @@ describe('legal pages', () => {
       expect(page.updated).toMatch(/2026/);
     }
     for (const page of [en.terms, ar.terms] as Doc[]) expect(allText(page)).toContain('774-155-094');
+  });
+});
+
+describe('Expenses Tracker privacy policy', () => {
+  const shape = (p: Doc) =>
+    p.sections.map((s) => [s.id, s.blocks.map((b) => [b.kind, b.items?.length ?? 0])]);
+
+  it('has the same sections in English and Arabic', () => {
+    expect(shape(ar.appPrivacy)).toEqual(shape(en.appPrivacy));
+    expect(en.appPrivacy.sections.map((s) => s.id)).toEqual(en.appPrivacy.sections.map((_, i) => `a${i + 1}`));
+  });
+
+  it('names the app, the company and the email, and links what Google asks for', () => {
+    for (const d of [en, ar]) {
+      const text = allText(d.appPrivacy);
+      expect(d.appPrivacy.heading).toContain(d.app.name);
+      expect(text).toContain(d.footer.legal.name);
+      expect(text).toContain('info@lct-eg.com');
+      expect(text).toContain('Limited Use');
+      for (const url of [
+        'https://developers.google.com/terms/api-services-user-data-policy',
+        'https://policies.google.com/privacy',
+        'https://myaccount.google.com/connections',
+      ]) {
+        expect(text).toContain(`](${url})`);
+      }
+      expect(text).not.toMatch(/draft|مسودة|publication date|تاريخ النشر/i);
+      expect(d.appPrivacy.updated).toMatch(/2026/);
+    }
   });
 });

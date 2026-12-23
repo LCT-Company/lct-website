@@ -13,6 +13,8 @@ export function descriptionOf(page: PageKey, lang: Lang): string {
     contact: d.contact.emailIsTheFastest,
     privacy: d.privacy.inShortThisWebsite,
     terms: d.terms.simpleTermsForUsing,
+    app: d.app.lead,
+    appPrivacy: d.appPrivacy.lead,
     '404': d.notFound.lead,
   };
   return leads[page];
@@ -123,6 +125,8 @@ function crumbOf(page: PageKey, lang: Lang): string | null {
     contact: d.contact.contact,
     privacy: d.privacy.privacyPolicy,
     terms: d.terms.termsOfUse,
+    app: d.app.name,
+    appPrivacy: d.appPrivacy.privacyPolicy,
   };
   return labels[page] ?? null;
 }
@@ -149,12 +153,15 @@ export function pageJsonLd(page: PageKey, lang: Lang, title: string) {
   };
   const crumb = crumbOf(page, lang);
   if (crumb) {
+    // The app's policy sits under the app's page; every other inner page sits under Home.
+    const trail = [
+      { name: d.nav.home, item: abs(pathOf('home', lang)) },
+      ...(page === 'appPrivacy' ? [{ name: d.app.name, item: abs(pathOf('app', lang)) }] : []),
+      { name: crumb, item: url },
+    ];
     webPage.breadcrumb = {
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: plain(d.nav.home), item: abs(pathOf('home', lang)) },
-        { '@type': 'ListItem', position: 2, name: plain(crumb), item: url },
-      ],
+      itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: plain(c.name), item: c.item })),
     };
   }
   const graph: Record<string, unknown>[] = [
