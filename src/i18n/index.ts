@@ -9,7 +9,7 @@ export const dicts: Record<Lang, Dict> = { en, ar };
 export const t = (lang: Lang): Dict => dicts[lang];
 export const dirOf = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 
-export type PageKey = 'home' | 'about' | 'services' | 'brands' | 'contact' | 'privacy' | 'terms' | '404';
+export type PageKey = 'home' | 'about' | 'services' | 'brands' | 'contact' | 'privacy' | 'terms' | 'app' | 'appPrivacy' | '404';
 
 const slugs: Record<PageKey, string> = {
   home: '',
@@ -19,6 +19,8 @@ const slugs: Record<PageKey, string> = {
   contact: 'contact',
   privacy: 'privacy',
   terms: 'terms',
+  app: 'expenses-tracker',
+  appPrivacy: 'expenses-tracker/privacy',
   '404': '404',
 };
 

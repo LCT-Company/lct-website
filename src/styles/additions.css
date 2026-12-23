@@ -85,7 +85,7 @@ a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
 /* Privacy and Terms: table-of-contents links get a 44px tap target. */
 .toc a{padding-block:11px}
 /* The email and domain inside text, and registration numbers in the footer, never break at a hyphen. */
-.prose bdi.email,.lead bdi.email,.legalrow bdi{white-space:nowrap}
+.prose bdi.email,.lead bdi.email,.legalnote bdi.email,.legalrow bdi{white-space:nowrap}
 
 /* Anchor targets clear the sticky header (76px on desktop, 64px on phones). */
 .lct [id]{scroll-margin-top:96px}
@@ -142,3 +142,6 @@ a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
 .qa h3::before{content:"";flex:none;width:8px;height:8px;background:var(--signal);transform:translateY(-3px)}
 .qa p{color:var(--slate);font-size:16px;margin-top:10px;margin-inline-start:20px;max-width:60ch}
 @media (max-width:900px){.faq{grid-template-columns:minmax(0,1fr);column-gap:0}}
+
+/* Links to other sites inside legal text (Expenses Tracker privacy policy). */
+.prose.legal p a,.prose.legal li a{color:var(--signal-deep);text-underline-offset:3px;overflow-wrap:anywhere}

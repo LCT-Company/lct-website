@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { descriptionOf, organizationJsonLd } from '../src/lib/seo';
 import type { PageKey } from '../src/i18n';
 
-const pages: PageKey[] = ['home', 'about', 'services', 'brands', 'contact', 'privacy', 'terms', '404'];
+const pages: PageKey[] = ['home', 'about', 'services', 'brands', 'contact', 'privacy', 'terms', 'app', 'appPrivacy', '404'];
 
 describe('descriptionOf', () => {
   it('gives every page a description in both languages', () => {

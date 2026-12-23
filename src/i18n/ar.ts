@@ -6,6 +6,8 @@ import contact from './pages/contact.ar';
 import brands from './pages/brands.ar';
 import about from './pages/about.ar';
 import home from './pages/home.ar';
+import app from './pages/app.ar';
+import appPrivacy from './pages/appPrivacy.ar';
 import type { Dict } from './index';
 
 // كل نصوص الموقع بالعربية، منقولة حرفيًا من design/pages.
@@ -55,6 +57,8 @@ export const ar: Dict = {
   contact,
   brands,
   about,
+  app,
+  appPrivacy,
   titles: {
     home: 'LCT | وكلاء الذكاء الاصطناعي والمواقع والتطبيقات والتسويق الرقمي في القاهرة',
     about: 'من نحن: شركة تقنية من القاهرة | LCT',
@@ -63,6 +67,8 @@ export const ar: Dict = {
     contact: 'تواصل معنا: البريد ومكتبنا في مصر الجديدة، القاهرة | LCT',
     privacy: 'سياسة الخصوصية | LCT',
     terms: 'شروط الاستخدام | LCT',
+    app: 'Expenses Tracker: تطبيق المصروفات لهواتف Android | LCT',
+    appPrivacy: 'سياسة خصوصية تطبيق Expenses Tracker | LCT',
     notFound: 'الصفحة غير موجودة | LCT',
   },
 };

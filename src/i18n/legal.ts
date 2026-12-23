@@ -42,3 +42,15 @@ export interface TermsPage {
   updated: string;
   sections: LegalSection[];
 }
+
+/** Privacy policy of the Expenses Tracker app (src/i18n/pages/appPrivacy.{en,ar}.ts). */
+export interface AppPrivacyPage {
+  home: string;
+  app: string;
+  privacyPolicy: string;
+  heading: string;
+  lead: string;
+  onThisPage: string;
+  updated: string;
+  sections: LegalSection[];
+}

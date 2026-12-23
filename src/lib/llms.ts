@@ -7,7 +7,7 @@ import { faq } from '../i18n/faq';
 import { descriptionOf, plain, servicesOf } from './seo';
 
 const abs = (p: string) => new URL(p, company.domain).href;
-const pages: PageKey[] = ['home', 'about', 'services', 'brands', 'contact', 'privacy', 'terms'];
+const pages: PageKey[] = ['home', 'about', 'services', 'brands', 'contact', 'privacy', 'terms', 'app', 'appPrivacy'];
 
 function titleOf(page: PageKey, lang: Lang): string {
   const titles = t(lang).titles;

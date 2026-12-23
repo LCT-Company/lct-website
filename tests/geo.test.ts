@@ -63,6 +63,13 @@ describe('pageJsonLd', () => {
   it('gives inner pages the breadcrumb they show, and the home page none', () => {
     const about = graphOf('about', 'ar').find((n) => n['@type'] === 'AboutPage') as Node;
     expect(JSON.stringify(about.breadcrumb)).toContain('https://lct-eg.com/ar/about');
+    const policy = graphOf('appPrivacy', 'en').find((n) => n['@type'] === 'WebPage') as Node;
+    const trail = (policy.breadcrumb as { itemListElement: Node[] }).itemListElement;
+    expect(trail.map((c) => c.item)).toEqual([
+      'https://lct-eg.com/',
+      'https://lct-eg.com/expenses-tracker',
+      'https://lct-eg.com/expenses-tracker/privacy',
+    ]);
     const home = graphOf('home', 'en').find((n) => n['@type'] === 'WebPage') as Node;
     expect(home.breadcrumb).toBeUndefined();
   });

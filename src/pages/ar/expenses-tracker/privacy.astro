@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AppPrivacy from '../../../components/pages/AppPrivacy.astro';
+import { t } from '../../../i18n';
+const lang = 'ar';
+---
+<Base lang={lang} page="appPrivacy" title={t(lang).titles.appPrivacy}>
+  <AppPrivacy lang={lang} />
+</Base>
