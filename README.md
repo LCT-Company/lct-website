@@ -40,7 +40,8 @@ Vercel builds `main` automatically once the project is connected (PLAN.md sectio
 | Path | Contents |
 |---|---|
 | `src/` | The site: `i18n/` strings, `layouts/`, `components/`, `pages/` (English) and `pages/ar/` (Arabic), `styles/`, `assets/images/` |
-| `public/` | Favicons, OG images and other files served as-is |
+| `public/` | Favicons, OG images, `robots.txt` and other files served as-is |
+| `src/lib/seo.ts`, `src/lib/llms.ts`, `src/i18n/faq.ts` | Structured data (JSON-LD) for every page, `/llms.txt` and `/llms-full.txt` for AI assistants, and the common questions on Services |
 | `scripts/` | One-off helpers: `extract-design.py` (copy from the design), `make-og.mjs` (renders `public/og-*.png`; run `node scripts/make-og.mjs` after changing the tagline) |
 | `tests/` | Unit tests (Vitest) |
 | `design/` | Approved design: pages, screenshots, images, fonts |
