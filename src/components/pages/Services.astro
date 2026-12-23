@@ -1,5 +1,6 @@
 ---
 import { t as dict, pathOf, type Lang } from '../../i18n';
+import Faq from '../Faq.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -151,6 +152,8 @@ const s = d.services;
     <div class="step"><div class="n"><bdi>04</bdi></div><h3>{s.measureAndImprove}</h3><p>{s.weMeasureTheResults}</p></div>
   </div>
 </div></section>
+
+<Faq lang={lang} />
 
 <section class="band on-dark" style="background: var(--ink-950)">
   <div class="bsq" aria-hidden="true"></div>
