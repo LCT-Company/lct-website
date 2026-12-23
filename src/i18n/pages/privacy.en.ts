@@ -234,7 +234,7 @@ const privacy: PrivacyPage = {
               ]
             },
             {
-              "text": "These rights may be exercised by a request sent to info@lct-eg.com. The Company will respond within 30 days of receiving the request and may ask for proof of the requester's identity before acting on it."
+              "text": "These rights may be exercised by a request sent to info@lct-eg.com. The Company will respond within the period set by the Law and its Executive Regulations and may ask for proof of the requester's identity before acting on it."
             },
             {
               "text": "Residents of the European Union or the United Kingdom also have the rights granted by their local law, including the right to data portability and the right to lodge a complaint with the competent data protection authority."
