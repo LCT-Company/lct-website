@@ -30,16 +30,35 @@ for (const page of pages) {
   must(/<meta property="og:image" content="https:\/\/lct-eg\.com\/og-(en|ar)\.png"/.test(html), page, 'has no og:image');
   must(/<html lang="(en|ar)" dir="(ltr|rtl)"/.test(html), page, 'has no lang and dir on <html>');
   must(([...html.matchAll(/<h1\b/g)]).length === 1, page, 'does not have exactly one <h1>');
+  // Every indexable page carries one valid schema.org graph with the company in it.
+  if (!/<meta name="robots" content="noindex"/.test(html)) {
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)];
+    must(ld.length === 1, page, 'does not have exactly one JSON-LD block');
+    if (ld.length === 1) {
+      try {
+        const graph = JSON.parse(ld[0][1])['@graph'] ?? [];
+        must(graph.some((n) => n['@type'] === 'Organization' && n.legalName === 'LCT for digital solutions'), page, 'JSON-LD has no Organization');
+        must(graph.some((n) => /Page$/.test(n['@type'])), page, 'JSON-LD has no WebPage');
+      } catch {
+        must(false, page, 'JSON-LD does not parse');
+      }
+    }
+  }
   must(!/Draft\. Needs review|مسودة، تحتاج مراجعة/.test(html), page, 'shows the Draft note in a production build');
 }
 
-for (const f of ['robots.txt', 'sitemap-index.xml', 'og-en.png', 'og-ar.png', '404.html']) {
+for (const f of ['robots.txt', 'sitemap-index.xml', 'og-en.png', 'og-ar.png', '404.html', 'llms.txt', 'llms-full.txt']) {
   must(existsSync(join(dist, f)), f, 'is missing');
 }
 for (const f of ['favicon.svg', 'apple-touch-icon.png', 'icon-512.png']) {
   const buf = readFileSync(join(dist, f));
   must(!buf.includes(Buffer.from('c2pa')), f, 'contains embedded C2PA provenance metadata');
 }
+
+// GEO: robots.txt points AI assistants to llms.txt and blocks nobody.
+const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+must(!/^Disallow:\s*\/\s*$/m.test(robots), 'robots.txt', 'blocks the whole site');
+must(robots.includes('llms.txt'), 'robots.txt', 'does not mention llms.txt');
 
 if (problems.length) {
   console.error(problems.join('\n'));
