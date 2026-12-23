@@ -6,7 +6,7 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { t, dirOf, pathOf, type Lang, type PageKey } from '../i18n';
-import { descriptionOf, organizationJsonLd } from '../lib/seo';
+import { descriptionOf, pageJsonLd } from '../lib/seo';
 import latin400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 import latin700 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
 import arabic400 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
@@ -34,7 +34,9 @@ const ogAltLocale = lang === 'ar' ? 'en_US' : 'ar_EG';
 // The two font files the first screen needs (body 400, headings 700), fetched early
 // so text does not jump when the font arrives.
 const preloadFonts = lang === 'ar' ? [arabic400, arabic700] : [latin400, latin700];
-const jsonLd = page === 'home' ? JSON.stringify(organizationJsonLd()) : null;
+// schema.org graph on every indexable page: company, website, this page and its breadcrumb.
+// `<` is escaped so no string can close the script element.
+const jsonLd = indexable ? JSON.stringify(pageJsonLd(page, lang, title)).replace(/</g, '\\u003c') : null;
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
@@ -52,6 +54,7 @@ const jsonLd = page === 'home' ? JSON.stringify(organizationJsonLd()) : null;
     {indexable && <link rel="alternate" hreflang="en" href={enUrl} />}
     {indexable && <link rel="alternate" hreflang="ar" href={arUrl} />}
     {indexable && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+    {indexable && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
     {!indexable && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={dict.site.name} />

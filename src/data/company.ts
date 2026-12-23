@@ -4,6 +4,8 @@ export const company = {
   email: 'info@lct-eg.com',
   commercialRegister: '314319',
   taxRegistration: '774-155-094',
+  // D-U-N-S Number from Dun & Bradstreet, issued 2026-12-20 (structured data only).
+  duns: '849222875',
   year: '2026',
   foundingDate: '2026-10',
   mapsUrl: 'https://maps.app.goo.gl/A37PvntYMMDzw6JT6',
