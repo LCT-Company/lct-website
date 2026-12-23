@@ -1,0 +1,25 @@
+---
+// Common questions (AEO). The same questions and answers go into the page's FAQPage
+// structured data (src/lib/seo.ts) and into /llms.txt, so what engines read is what people see.
+import { faq } from '../i18n/faq';
+import { legalHtml } from '../lib/legal';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = faq[lang];
+---
+<section class="block faq-block" id="faq"><div class="wrap">
+  <div class="head">
+    <h2 class="h2">{f.title}</h2>
+    <p class="sub">{f.sub}</p>
+  </div>
+  <div class="faq">
+    {f.items.map((it) => (
+      <div class="qa">
+        <h3>{it.q}</h3>
+        <p set:html={legalHtml(it.a)} />
+      </div>
+    ))}
+  </div>
+</div></section>
