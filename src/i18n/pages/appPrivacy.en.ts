@@ -143,7 +143,7 @@ const appPrivacy: AppPrivacyPage = {
           "items": [
             {
               "label": "On the phone:",
-              "text": "uninstall the app, or clear its data in the phone’s settings. Signing out removes the phone’s copy of the sheet, but not bank messages waiting for an answer, entries not sent yet, or what the app has learned about shops."
+              "text": "open Settings in the app and choose “Delete my data”. This deletes everything the app keeps on the phone, takes back its access to your Google account and stops it reading bank messages. Without opening the app: uninstall it, or clear its data in the phone’s settings. Signing out removes the phone’s copy of the sheet, but not bank messages waiting for an answer, entries not sent yet, or what the app has learned about shops."
             },
             {
               "label": "In Google Drive:",
