@@ -38,7 +38,7 @@ const appPrivacy: AppPrivacyPage = {
             },
             {
               "label": "Permission to your Google Sheets:",
-              "text": "to make your expenses sheet, or open the one whose link you paste, and to read and update that sheet. Google’s permission covers all your spreadsheets, but the app opens only the one you chose."
+              "text": "to make your expenses sheet, or open the one you choose from your Google Drive, and to read and update that sheet. Google’s permission covers only the files the app made and the ones you chose for it, not the rest of your Drive."
             }
           ]
         },
