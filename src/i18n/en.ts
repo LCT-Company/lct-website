@@ -34,7 +34,9 @@ export const en = {
   },
   footer: {
     company: 'Company',
+    products: 'Products',
     legalTitle: 'Legal',
+    appPrivacy: 'Expenses Tracker privacy',
     touch: 'Get in touch',
     city: 'Heliopolis, Cairo, Egypt',
     legal: {
@@ -61,11 +63,11 @@ export const en = {
     home: 'LCT | AI agents, websites, apps and digital marketing in Cairo',
     about: 'About us: a technology company from Cairo | LCT',
     services: 'Services: AI agents, marketing, websites and apps | LCT',
-    brands: 'Our brands: Saloony, at-home grooming and beauty | LCT',
+    brands: 'Our brands: Saloony and Expenses Tracker | LCT',
     contact: 'Contact us: email and office in Heliopolis, Cairo | LCT',
     privacy: 'Privacy policy | LCT',
     terms: 'Terms of use | LCT',
-    app: 'Expenses Tracker: an expenses app for Android | LCT',
+    app: 'Expenses Tracker: personal finance & bank SMS app for Android | LCT',
     appPrivacy: 'Expenses Tracker privacy policy | LCT',
     notFound: 'Page not found | LCT',
   },

@@ -5,6 +5,7 @@ import { company } from '../../data/company';
 import abstractL from '../../assets/images/abstract-l.png';
 import workspace from '../../assets/images/workspace.png';
 import phone from '../../assets/images/phone.png';
+import ExpensesPreview from '../ExpensesPreview.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -117,8 +118,8 @@ const s = dict(lang).home;
     <h2 class="h2">{s.ourBrands}</h2>
     <p class="sub">{s.lctBuildsAndOwns}</p>
   </div>
-  <div class="brands">
-    <a class="saloony" href={pathOf('brands', lang)}>
+  <div class="brands-list">
+    <a class="saloony" href={pathOf('brands', lang, 'saloony')}>
       <div class="txt">
         <div class="meta"><span class="pill"><i></i><Fragment set:html={s.launching2027} /></span><span class="pill">{s.newCairo}</span></div>
         <h3 class="bname">Saloony</h3>
@@ -127,14 +128,25 @@ const s = dict(lang).home;
       </div>
       <div class="pic"><Picture src={phone} alt={s.saloonyAlt} formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
     </a>
-    <div class="next">
+    <a class="saloony" href={pathOf('app', lang)}>
+      <div class="txt">
+        <div class="meta"><span class="pill"><i></i>{s.expensesTrackerUnderReview}</span><span class="pill">{s.expensesTrackerPlatform}</span></div>
+        <h3 class="bname bname-sm"><bdi>Expenses Tracker</bdi></h3>
+        <p>{s.expensesTrackerDesc}</p>
+        <span class="go link">{s.aboutExpensesTracker}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></span>
+      </div>
+      <div class="pic et-pic"><ExpensesPreview lang={lang} variant="card" /></div>
+    </a>
+    <div class="next wide">
       <div class="ghostmark" aria-hidden="true"></div>
-      <h3>{s.moreBrandsInDevelopment}</h3>
-      <p>{s.weAreWorkingOn}</p>
+      <div class="next-body">
+        <h3>{s.moreBrandsInDevelopment}</h3>
+        <p>{s.weAreWorkingOn}</p>
+      </div>
       <a class="link" href={pathOf('contact', lang)}>{s.partnerWithUs}</a>
     </div>
   </div>
-  <p class="legalnote">{s.saloonyIsATrademark}</p>
+  <p class="legalnote">{s.saloonyIsATrademark} {s.expensesTrackerLegalNote}</p>
 </div></section>
 
 <section class="band on-dark">

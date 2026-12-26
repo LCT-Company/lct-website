@@ -16,7 +16,7 @@ const ar: { [K in keyof typeof en]: string } = {
   aiAgentsDigitalMarketing: "وكلاء الذكاء الاصطناعي، والتسويق الرقمي والإبداع، وبناء المواقع والتطبيقات، والاستشارات والتدريب، بعقود مباشرة ونطاق واضح.",
   ourServices: "خدماتنا",
   brandsWeOwn: "علامات نملكها",
-  digitalProductsThatFace: "منتجات رقمية تقدّم نفسها لعملائها باسمها الخاص، وتملكها LCT قانونيًا. أولها Saloony.",
+  digitalProductsThatFace: "منتجات رقمية تقدّم نفسها لعملائها باسمها الخاص، وتملكها LCT قانونيًا. أولها Saloony، ويليه Expenses Tracker.",
   ourBrands: "علاماتنا",
   howWeWork: "كيف نعمل.",
   fourPrinciplesWeKeep: "أربعة مبادئ نلتزم بها مع كل عميل، في كل مشروع.",
