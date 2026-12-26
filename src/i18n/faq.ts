@@ -48,6 +48,14 @@ export const faq: Record<Lang, { title: string; sub: string; items: Qa[] }> = {
         q: 'What is Saloony?',
         a: `${p(en.brands.anAtHomeGrooming)} ${p(en.brands.saloonyIsATrademark)} It is launching in 2027, starting in New Cairo.`,
       },
+      {
+        q: 'What is Expenses Tracker?',
+        a: `${p(en.app.lead)} ${p(en.app.ownerLine)} It is built for Android in Arabic and English and is currently under review on Google Play, starting in Egypt.`,
+      },
+      {
+        q: 'Which digital brands and products does LCT own?',
+        a: `${p(en.home.lctBuildsAndOwns)} First is Saloony (an at-home grooming and beauty platform, launching in 2027 in New Cairo on iOS, Android and Web). Second is Expenses Tracker (a personal finance Android app that stores spending in your own Google Sheet, currently under review on Google Play in Egypt).`,
+      },
       { q: 'Is LCT a registered company?', a: `Yes. ${legalEn}` },
     ],
   },
@@ -71,6 +79,14 @@ export const faq: Record<Lang, { title: string; sub: string; items: Qa[] }> = {
       {
         q: 'ما هي Saloony؟',
         a: `${p(ar.brands.anAtHomeGrooming)} ${p(ar.brands.saloonyIsATrademark)} ويبدأ إطلاقها عام 2027 في القاهرة الجديدة.`,
+      },
+      {
+        q: 'ما هو تطبيق Expenses Tracker؟',
+        a: `${p(ar.app.lead)} ${p(ar.app.ownerLine)} يعمل على هواتف Android بالعربية والإنجليزية، وهو قيد المراجعة حاليًا على Google Play ويبدأ في مصر.`,
+      },
+      {
+        q: 'ما العلامات والمنتجات الرقمية التي تملكها LCT؟',
+        a: `${p(ar.home.lctBuildsAndOwns)} أولها Saloony (منصة للعناية والتجميل في المنزل، تنطلق عام 2027 في القاهرة الجديدة على iOS وAndroid والويب). وثانيها Expenses Tracker (تطبيق مصروفات شخصية لهواتف Android يحفظ بياناتك في ملف Google Sheet الخاص بك، وهو قيد المراجعة حاليًا على Google Play في مصر).`,
       },
       { q: 'هل LCT شركة مسجلة؟', a: `نعم. ${legalAr}` },
     ],
