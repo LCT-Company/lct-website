@@ -6,6 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = dict(lang);
 const s = d.app;
+const playUrl = `https://play.google.com/store/apps/details?id=com.lcteg.expensestracker&hl=${lang}`;
 const features = [
   { title: s.logQuickly, text: s.logQuicklyText },
   { title: s.bankMessages, text: s.bankMessagesText },
@@ -17,6 +18,7 @@ const features = [
   <div>
     <nav class="crumb" aria-label={d.site.breadcrumb}><a href={pathOf('home', lang)}>{s.home}</a><i></i>{s.name}</nav>
     <h1>{s.name}</h1>
+    <div class="ctas"><a class="btn primary" href={playUrl} target="_blank" rel="noopener noreferrer">{s.getIt}<span class="sr-only">{d.site.opensNewTab}</span><svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
   </div>
   <p class="lead">{s.lead}</p>
 </div></section>
