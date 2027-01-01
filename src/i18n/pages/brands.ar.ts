@@ -36,6 +36,7 @@ const ar: { [K in keyof typeof en]: string } = {
   ifYouHaveA: "إذا كانت لديك فكرة منتج أو خبرة في سوق معيّن، نستطيع أن نبني العلامة معك من الصفر.",
   partnerWithUs: "كن شريكًا معنا",
   saloonyAlt: "تطبيق صالوني على الموبايل",
+  expensesTrackerAlt: "تطبيق Expenses Tracker على الموبايل",
 };
 
 export default ar;

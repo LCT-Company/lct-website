@@ -34,4 +34,5 @@ export default {
   ifYouHaveA: "If you have a product idea or know a market well, we can build the brand with you from the ground up.",
   partnerWithUs: "Partner with us",
   saloonyAlt: "The Saloony app on a phone",
+  expensesTrackerAlt: "The Expenses Tracker app on a phone",
 } as const;

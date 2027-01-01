@@ -64,6 +64,7 @@ const ar: { [K in keyof typeof en]: string } = {
   chatOut: "متاح بكرة الساعة ٦ مساءً مع أحمد. أأكّد لك الحجز؟",
   chatIn2: "أكّد",
   saloonyAlt: "تطبيق صالوني على الموبايل",
+  expensesTrackerAlt: "تطبيق Expenses Tracker على الموبايل",
 };
 
 export default ar;

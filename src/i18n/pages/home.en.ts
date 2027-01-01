@@ -62,4 +62,5 @@ export default {
   chatOut: "Tomorrow at 6 PM with Ahmed is available. Shall I confirm it for you?",
   chatIn2: "Confirm",
   saloonyAlt: "The Saloony app on a phone",
+  expensesTrackerAlt: "The Expenses Tracker app on a phone",
 } as const;

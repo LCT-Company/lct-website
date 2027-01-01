@@ -4,7 +4,7 @@ import { t as dict, pathOf, type Lang } from '../../i18n';
 import phone from '../../assets/images/phone.png';
 import { playUrl } from '../../lib/play';
 import Logo from '../Logo.astro';
-import ExpensesPreview from '../ExpensesPreview.astro';
+import etPhone from '../../assets/images/expenses-tracker-phone.png';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -59,7 +59,7 @@ const s = d.brands;
       <a class="btn ghost" href={playUrl(lang)} target="_blank" rel="noopener noreferrer">{s.etGetIt}<span class="sr-only">{d.site.opensNewTab}</span></a>
     </div>
   </div>
-  <figure><div class="ratio-phone et-ratio"><ExpensesPreview lang={lang} variant="card" /></div></figure>
+  <figure><div class="ratio-phone"><Picture src={etPhone} alt={s.expensesTrackerAlt} formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" /></div></figure>
 </div></section>
 
 <section class="block"><div class="wrap">
