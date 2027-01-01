@@ -3,6 +3,21 @@
 /* Arabic pages: Latin words (email, "English", brand names) use IBM Plex Sans, not a system font. */
 .lct[data-l=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
 
+/* Arabic line lengths: `ch` is the width of the digit 0, which the Arabic font does not have, so
+   its size depends on how the font files are packaged (0.5em or 0.6em). These are the approved
+   widths (1ch = 0.5em) written in em. A new `ch` width needs its Arabic line here (tested). */
+.lct[data-l=ar] .hero .lead{max-width:22em}
+.lct[data-l=ar] .phero .lead{max-width:23em}
+.lct[data-l=ar] .sub{max-width:26em}
+.lct[data-l=ar] .about .txt p{max-width:25em}
+.lct[data-l=ar] .svc p.d{max-width:23em}
+.lct[data-l=ar] .extra p{max-width:30em}
+.lct[data-l=ar] .saloony p{max-width:17em}
+.lct[data-l=ar] .reply{max-width:23em}
+.lct[data-l=ar] .prose{max-width:36em}
+.lct[data-l=ar] .tag{max-width:17em}
+.lct[data-l=ar] .qa p{max-width:30em}
+
 /* Header: the logo link is a 44px touch target. */
 .top .home-link{display:inline-flex;align-items:center;min-height:44px}
 
