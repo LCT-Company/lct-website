@@ -1,21 +1,30 @@
 ---
-// Common questions (AEO). The same questions and answers go into the page's FAQPage
-// structured data (src/lib/seo.ts) and into /llms.txt, so what engines read is what people see.
-import { faq } from '../i18n/faq';
+// Common questions (AEO). Defaults to LCT's company FAQ on Services; Expenses Tracker passes its
+// own questions and answers so the visible text and FAQPage structured data always match word for word.
+import { faq, type Qa } from '../i18n/faq';
 import { legalHtml } from '../lib/legal';
 import type { Lang } from '../i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const f = faq[lang];
+interface Props {
+  lang: Lang;
+  title?: string;
+  sub?: string;
+  items?: Qa[];
+  paper?: boolean;
+}
+const { lang, title, sub, items, paper = false } = Astro.props;
+const base = faq[lang];
+const heading = title ?? base.title;
+const subtitle = sub ?? base.sub;
+const list = items ?? base.items;
 ---
-<section class="block faq-block" id="faq"><div class="wrap">
+<section class:list={['block', 'faq-block', { paper }]} id="faq"><div class="wrap">
   <div class="head">
-    <h2 class="h2">{f.title}</h2>
-    <p class="sub">{f.sub}</p>
+    <h2 class="h2">{heading}</h2>
+    <p class="sub">{subtitle}</p>
   </div>
   <div class="faq">
-    {f.items.map((it) => (
+    {list.map((it) => (
       <div class="qa">
         <h3>{it.q}</h3>
         <p set:html={legalHtml(it.a)} />

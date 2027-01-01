@@ -72,6 +72,10 @@ const jsonLd = indexable ? JSON.stringify(pageJsonLd(page, lang, title)).replace
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {indexable && <link rel="alternate" type="text/plain" href="/llms.txt" title="LCT guide for AI assistants" />}
+    {(page === 'app' || page === 'appPrivacy') && (
+      <link rel="alternate" type="text/plain" href="/expenses-tracker/llms.txt" title="Expenses Tracker guide for AI assistants" />
+    )}
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <ClientRouter fallback="none" />
     <slot name="head" />
