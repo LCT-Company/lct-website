@@ -1,6 +1,7 @@
 import { company } from '../data/company';
 import { t, pathOf, type Lang, type PageKey } from '../i18n';
 import { faq } from '../i18n/faq';
+import { appFaq } from '../i18n/appFaq';
 
 /** The meta description of each page: the page's own lead sentence from the design. */
 export function descriptionOf(page: PageKey, lang: Lang): string {
@@ -26,6 +27,9 @@ export const plain = (s: string) =>
 
 export const ORG_ID = `${company.domain}/#organization`;
 export const SITE_ID = `${company.domain}/#website`;
+export const SALOONY_ID = `${company.domain}/brands#saloony`;
+export const ET_BRAND_ID = `${company.domain}/brands#expenses-tracker`;
+export const APP_ID = `${company.domain}/expenses-tracker#app`;
 
 /** The four practices, in the order of the Services page, with their anchors, leads and lists. */
 export function servicesOf(lang: Lang) {
@@ -75,9 +79,43 @@ export function servicesOf(lang: Lang) {
   return list.map((x) => ({ ...x, name: plain(x.name), description: plain(x.description), items: x.items.map(plain) }));
 }
 
+function appFeaturesOf(lang: Lang): string[] {
+  const a = t(lang).app;
+  return [
+    plain(a.feat1Title),
+    plain(a.feat2Title),
+    plain(a.feat3Title),
+    plain(a.feat4Title),
+    plain(a.feat5Title),
+    plain(a.feat6Title),
+  ];
+}
+
+function appNode(lang: Lang) {
+  const d = t(lang);
+  const abs = (p: string) => new URL(p, company.domain).href;
+  return {
+    '@type': 'MobileApplication',
+    '@id': APP_ID,
+    name: d.app.name,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Android',
+    inLanguage: ['ar', 'en'],
+    countriesSupported: 'EG',
+    description: plain(d.app.lead),
+    url: abs(pathOf('app', lang)),
+    image: abs(`/og-${lang}.png`),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    brand: { '@id': ET_BRAND_ID },
+    featureList: appFeaturesOf(lang),
+  };
+}
+
 /**
  * schema.org Organization (PLAN.md section 9). No telephone, by decision.
  * Every value is a fact already on the site or in src/data/company.ts.
+ * Saloony is always listed first, Expenses Tracker second.
  */
 export function organizationJsonLd() {
   const en = t('en');
@@ -98,6 +136,8 @@ export function organizationJsonLd() {
     foundingDate: company.foundingDate,
     foundingLocation: { '@type': 'Place', name: 'Cairo, Egypt' },
     address: { '@type': 'PostalAddress', ...company.address },
+    areaServed: { '@type': 'Country', name: 'Egypt' },
+    knowsLanguage: ['English', 'Arabic'],
     duns: company.duns,
     taxID: company.taxRegistration,
     identifier: [
@@ -111,7 +151,10 @@ export function organizationJsonLd() {
       availableLanguage: ['English', 'Arabic'],
     },
     knowsAbout: servicesOf('en').map((s) => s.name),
-    brand: { '@type': 'Brand', name: 'Saloony' },
+    brand: [
+      { '@type': 'Brand', '@id': SALOONY_ID, name: 'Saloony', url: `${company.domain}/brands#saloony` },
+      { '@type': 'Brand', '@id': ET_BRAND_ID, name: 'Expenses Tracker', url: `${company.domain}/expenses-tracker` },
+    ],
   };
 }
 
@@ -133,7 +176,8 @@ function crumbOf(page: PageKey, lang: Lang): string | null {
 
 /**
  * The schema.org graph for one page: the company, the website, this page, the breadcrumb the
- * page already shows, and on Services the four practices with their lists.
+ * page already shows, and page-specific entities (Services + FAQ on Services, ItemList on Brands,
+ * MobileApplication + FAQ on Expenses Tracker).
  */
 export function pageJsonLd(page: PageKey, lang: Lang, title: string) {
   const d = t(lang);
@@ -148,14 +192,16 @@ export function pageJsonLd(page: PageKey, lang: Lang, title: string) {
     description: plain(descriptionOf(page, lang)),
     inLanguage: lang,
     isPartOf: { '@id': SITE_ID },
-    about: { '@id': ORG_ID },
+    about: page === 'app' || page === 'appPrivacy' ? { '@id': APP_ID } : { '@id': ORG_ID },
+    ...(page === 'app' ? { mainEntity: { '@id': APP_ID } } : {}),
     primaryImageOfPage: abs(`/og-${lang}.png`),
   };
   const crumb = crumbOf(page, lang);
   if (crumb) {
-    // The app's policy sits under the app's page; every other inner page sits under Home.
+    // Expenses Tracker sits under Our brands; its policy sits under the app's page.
     const trail = [
       { name: d.nav.home, item: abs(pathOf('home', lang)) },
+      ...(page === 'app' || page === 'appPrivacy' ? [{ name: d.nav.brands, item: abs(pathOf('brands', lang)) }] : []),
       ...(page === 'appPrivacy' ? [{ name: d.app.name, item: abs(pathOf('app', lang)) }] : []),
       { name: crumb, item: url },
     ];
@@ -209,6 +255,49 @@ export function pageJsonLd(page: PageKey, lang: Lang, title: string) {
           : {}),
       });
     }
+  }
+  if (page === 'brands') {
+    // Saloony is always position 1, Expenses Tracker position 2.
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${url}#brands`,
+      name: plain(d.brands.ourBrands),
+      isPartOf: { '@id': `${url}#webpage` },
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'Brand',
+            '@id': SALOONY_ID,
+            name: 'Saloony',
+            url: abs(pathOf('brands', lang, 'saloony')),
+            description: `${plain(d.brands.anAtHomeGrooming)} ${plain(d.brands.category)}: ${plain(d.brands.atHomeGroomingAnd)}. ${plain(d.brands.area)}: ${plain(d.brands.newCairo)}. ${plain(d.brands.platforms)}: iOS, Android, Web. ${plain(d.brands.status)}: ${plain(d.brands.inDevelopment)} (${plain(d.brands.launching2027)}).`,
+            owner: { '@id': ORG_ID },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: appNode(lang),
+        },
+      ],
+    });
+  }
+  if (page === 'app') {
+    graph.push(appNode(lang));
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      url: `${url}#faq`,
+      inLanguage: lang,
+      isPartOf: { '@id': `${url}#webpage` },
+      mainEntity: appFaq[lang].items.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }

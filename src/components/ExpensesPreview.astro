@@ -1,0 +1,121 @@
+---
+import { Picture } from 'astro:assets';
+import { t as dict, type Lang } from '../i18n';
+import appIcon from '../assets/images/expenses-tracker-icon.png';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = dict(lang).app.preview;
+const sheetRows = [
+  { cat: p.catFood, note: p.shopName, amount: `−${p.samplePurchase}` },
+  { cat: p.catCar, note: p.sampleRow2Note, amount: `−${p.sampleRow2Amount}` },
+  { cat: p.catShopping, note: p.sampleRow3Note, amount: `−${p.sampleRow3Amount}` },
+];
+---
+
+<figure class="et-showcase-wrap">
+  <div class="et-stage" aria-hidden="true">
+    <div class="et-sq"></div>
+
+    <div class="et-phone et-phone-main">
+      <div class="et-screen">
+        <div class="et-topbar">
+          <div class="et-app-badge">
+            <Picture
+              src={appIcon}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[64, 128]}
+              sizes="28px"
+              loading="eager"
+            />
+          </div>
+          <span class="et-app-name" dir="ltr">Expenses Tracker</span>
+        </div>
+
+        <div class="et-hero">
+          <div class="et-hero-main">
+            <span class="et-hero-lbl">{p.canSpendToday}</span>
+            <strong class="et-hero-num"><bdi>{p.sampleSpend}</bdi> <span>{p.currency}</span></strong>
+            <span class="et-hero-meta">{p.daysUntilSalary}</span>
+          </div>
+          <div class="et-ring">
+            <svg viewBox="0 0 64 64" width="60" height="60">
+              <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="6" />
+              <circle
+                cx="32"
+                cy="32"
+                r="25"
+                fill="none"
+                stroke="#A8E6D4"
+                stroke-width="6"
+                stroke-dasharray="157"
+                stroke-dashoffset="63"
+                stroke-linecap="round"
+                transform="rotate(-90 32 32)"
+              />
+            </svg>
+            <span>{p.paceSteady}</span>
+          </div>
+          <p class="et-hero-commit">{p.commitmentsLine}</p>
+        </div>
+
+        <div class="et-quick-card">
+          <span class="et-quick-lbl">{p.paidCash}</span>
+          <div class="et-quick-row">
+            <span class="et-quick-pill">{p.catHome}</span>
+            <span class="et-quick-plus">+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="et-side-stack">
+      <div class="et-sms et-sms-float">
+        <div class="et-sms-head">
+          <span class="et-sms-tag">{p.smsTag}</span>
+          <span class="et-sms-undo">{p.undoLabel}</span>
+        </div>
+        <div class="et-sms-top">
+          <span class="et-sms-dot"></span>
+          <b>{p.shopName} · <bdi>{p.samplePurchase}</bdi> {p.currency}</b>
+        </div>
+        <p class="et-sms-q">{p.question}</p>
+        <div class="et-chips">
+          <span class="et-chip is-on">{p.catFood}</span>
+          <span class="et-chip">{p.catHome}</span>
+          <span class="et-chip">{p.catShopping}</span>
+        </div>
+      </div>
+
+      <div class="et-sheet">
+        <div class="et-sheet-head">
+          <span class="et-sheet-title">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="2" y="2" width="12" height="12" />
+              <path d="M2 6h12M6 6v8M2 10h12" />
+            </svg>
+            <span>{p.sheetTitle}</span>
+          </span>
+          <span class="et-scope" dir="ltr">drive.file</span>
+        </div>
+        <ul class="et-sheet-rows">
+          {sheetRows.map((row) => (
+            <li>
+              <div>
+                <b>{row.cat}</b>
+                <small>{row.note}</small>
+              </div>
+              <strong class="et-sheet-amt"><bdi>{row.amount}</bdi> <span>{p.currency}</span></strong>
+            </li>
+          ))}
+        </ul>
+        <p class="et-sheet-foot">{p.sheetFoot}</p>
+      </div>
+    </div>
+  </div>
+  <figcaption class="et-caption">{p.caption}</figcaption>
+</figure>

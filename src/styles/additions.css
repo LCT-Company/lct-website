@@ -17,6 +17,7 @@
 .lct[data-l=ar] .prose{max-width:36em}
 .lct[data-l=ar] .tag{max-width:17em}
 .lct[data-l=ar] .qa p{max-width:30em}
+.lct[data-l=ar] .next.wide p{max-width:30em}
 
 /* Header: the logo link is a 44px touch target. */
 .top .home-link{display:inline-flex;align-items:center;min-height:44px}
@@ -160,3 +161,98 @@ a.way:hover .link,a.way:focus-visible .link{background-size:100% 1.5px}
 
 /* Links to other sites inside legal text (Expenses Tracker privacy policy). */
 .prose.legal p a,.prose.legal li a{color:var(--signal-deep);text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* Footer: 5 columns on desktop (Brand, Company, Products, Legal, Get in touch), 2 on tablet, 1 on phone. */
+.fgrid{grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr));gap:36px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr;gap:40px 32px}}
+@media (max-width:600px){.fgrid{grid-template-columns:1fr;gap:32px}}
+
+/* Home "Our brands": full-width stacked brand cards (Saloony first, Expenses Tracker second)
+   with the "More brands in development" strip below. */
+.brands-list{display:grid;gap:24px}
+.next.wide{border:1px solid var(--rule);flex-direction:row;align-items:center;gap:32px;padding:32px 40px}
+.next.wide .next-body{flex:1;min-width:0}
+.next.wide h3{margin-top:0;padding-top:0}
+.next.wide p{margin-top:6px;max-width:60ch}
+.next.wide .link{margin-top:0;align-self:center;white-space:nowrap}
+@media (max-width:900px){
+  .next.wide{flex-direction:column;align-items:flex-start;gap:20px;padding:28px}
+  .next.wide .link{align-self:flex-start}
+}
+
+/* Expenses Tracker brand & product titles: wrap cleanly down to 360px. */
+.bname.bname-sm{font-size:clamp(34px,3.6vw,56px);line-height:1.06}
+.et-title{font-size:clamp(36px,4.6vw,66px)}
+.paper .owner{background:#fff}
+
+/* Expenses Tracker showcase (authentic app colours strictly inside .et-screen / .et-sms). */
+.et-phone{position:relative;width:min(316px,100%);background:var(--ink-950);padding:8px;box-shadow:var(--shadow);z-index:1;transition:transform .35s var(--ease)}
+.et-screen{background:#F4F5F2;color:#111816;padding:14px;display:grid;gap:10px;font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.lct[data-l=en] .et-screen{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",sans-serif}
+.et-topbar{display:flex;align-items:center;gap:8px;padding-bottom:2px}
+.et-app-badge{width:28px;height:28px;flex:none;overflow:hidden;border-radius:7px;background:#0B5D52}
+.et-app-badge img{width:100%;height:100%;object-fit:cover}
+.et-app-name{font-size:13px;font-weight:700;color:#111816;line-height:1.2}
+.et-hero{background:#0B5D52;color:#FFFFFF;border-radius:16px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.et-hero-main{display:grid;gap:2px;min-width:0}
+.et-hero-lbl{font-size:12px;color:#C2EEDF;line-height:1.35}
+.et-hero-num{font-size:24px;font-weight:700;line-height:1.15;color:#FFFFFF;font-variant-numeric:tabular-nums;white-space:nowrap}
+.et-hero-num span{font-size:13px;font-weight:500;color:#C2EEDF}
+.et-hero-meta{font-size:11px;color:#C2EEDF;line-height:1.35}
+.et-hero-commit{grid-column:1/-1;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.16);font-size:11px;color:#C2EEDF;line-height:1.4}
+.et-ring{position:relative;width:58px;height:58px;display:grid;place-items:center;flex:none}
+.et-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.et-ring span{position:relative;font-size:11px;font-weight:700;color:#FFFFFF;line-height:1.1;text-align:center}
+.et-sms{background:#FFFFFF;border:1px solid #DDE3DE;border-radius:14px;padding:12px;display:grid;gap:7px;color:#111816;font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.lct[data-l=en] .et-sms{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",sans-serif}
+.et-sms-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.et-sms-tag{font-size:11px;font-weight:600;color:#0B5D52;background:#E3F0EC;padding:2px 8px;border-radius:999px}
+.et-sms-undo{font-size:11px;font-weight:600;color:#5C5C5C}
+.et-sms-top{display:flex;align-items:center;gap:6px;font-size:13px;color:#111816;line-height:1.35}
+.et-sms-dot{width:7px;height:7px;border-radius:50%;background:#F25C3B;flex:none}
+.et-sms-q{font-size:12px;color:#5C5C5C;line-height:1.35}
+.et-chips{display:flex;flex-wrap:wrap;gap:5px}
+.et-chip{font-size:11px;font-weight:500;padding:4px 9px;border-radius:999px;border:1px solid #DDE3DE;background:#FFFFFF;color:#111816;white-space:nowrap}
+.et-chip.is-on{background:#E3F0EC;border-color:#0B5D52;color:#0B5D52;font-weight:600}
+.et-quick-card{background:#FFFFFF;border:1px solid #DDE3DE;border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.et-quick-lbl{font-size:11px;color:#5C5C5C;font-weight:500}
+.et-quick-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.et-quick-pill{font-size:12px;font-weight:600;color:#0B5D52;background:#E3F0EC;padding:6px 10px;border-radius:999px}
+.et-quick-plus{width:30px;height:30px;border-radius:10px;background:#111816;color:#F25C3B;display:grid;place-items:center;font-weight:700;font-size:18px;line-height:1;flex:none}
+
+/* Expenses Tracker product page overview grid and showcase stage. */
+.et-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px;align-items:center}
+.et-showcase-wrap{display:grid;gap:12px;min-width:0}
+.et-stage{position:relative;background:var(--paper);border:1px solid var(--rule);padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;background-image:linear-gradient(var(--paper-2) 1px,transparent 1px),linear-gradient(90deg,var(--paper-2) 1px,transparent 1px);background-size:48px 48px;overflow:hidden}
+.et-sq{position:absolute;width:56px;height:56px;background:var(--signal);inset-inline-end:0;bottom:0}
+.et-phone-main{width:100%}
+.et-side-stack{position:relative;z-index:1;display:grid;gap:14px;min-width:0}
+.et-sms-float{box-shadow:var(--shadow);border-radius:2px}
+.et-sheet{background:#FFFFFF;border:1px solid var(--rule);box-shadow:var(--shadow);padding:14px;display:grid;gap:10px;color:var(--ink)}
+.et-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.et-sheet-title{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.et-scope{font-size:11px;font-weight:600;color:#0B5D52;background:#E3F0EC;padding:2px 7px;border:1px solid #C9DDD6;white-space:nowrap}
+.et-sheet-rows{list-style:none;display:grid;gap:0}
+.et-sheet-rows li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px;border-bottom:1px solid var(--paper-2)}
+.et-sheet-rows li:last-child{border-bottom:0;padding-bottom:0}
+.et-sheet-rows li>div{display:grid;min-width:0}
+.et-sheet-rows b{font-size:13px;font-weight:600;color:var(--ink);line-height:1.35}
+.et-sheet-rows small{font-size:12px;color:var(--slate);line-height:1.35}
+.et-sheet-amt{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.et-sheet-amt span{font-weight:400;color:var(--slate);font-size:12px}
+.et-sheet-foot{font-size:12px;color:var(--slate);padding-top:8px;border-top:1px solid var(--rule);line-height:1.45}
+.et-caption{font-size:13px;color:var(--slate);text-align:center}
+.lct[data-l=ar] .et-caption{font-size:14px}
+
+@media (max-width:1100px){
+  .et-overview{grid-template-columns:minmax(0,1fr);gap:48px}
+}
+@media (max-width:600px){
+  .et-stage{grid-template-columns:minmax(0,1fr);padding:20px 16px}
+  .et-sq{width:40px;height:40px}
+}
+/* Note: on Services and Expenses Tracker, FAQ uses crisp rules; on paper ground border stays readable. */
+.faq-block.paper .qa,.faq-block.paper .faq{border-color:var(--rule)}
+
+/* The LCT mark beside an owner note keeps its size when the note is long. */
+.owner .logo{flex:none}

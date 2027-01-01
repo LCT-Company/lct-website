@@ -23,9 +23,14 @@ const f = d.footer;
         <li><a href={pathOf('brands', lang)}>{d.nav.brands}</a></li>
         <li><a href={pathOf('contact', lang)}>{d.nav.contact}</a></li>
       </ul></div>
+      <div><h2 class="fh">{f.products}</h2><ul>
+        <li><a href={pathOf('brands', lang, 'saloony')}>Saloony</a></li>
+        <li><a href={pathOf('app', lang)}>Expenses Tracker</a></li>
+      </ul></div>
       <div><h2 class="fh">{f.legalTitle}</h2><ul>
         <li><a href={pathOf('privacy', lang)}>{d.nav.privacy}</a></li>
         <li><a href={pathOf('terms', lang)}>{d.nav.terms}</a></li>
+        <li><a href={pathOf('appPrivacy', lang)}>{f.appPrivacy}</a></li>
       </ul></div>
       <div><h2 class="fh">{f.touch}</h2><ul>
         <li><a href={`mailto:${company.email}`}>{company.email}</a></li>

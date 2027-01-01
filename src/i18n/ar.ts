@@ -36,7 +36,9 @@ export const ar: Dict = {
   },
   footer: {
     company: 'الشركة',
+    products: 'المنتجات',
     legalTitle: 'قانوني',
+    appPrivacy: 'خصوصية Expenses Tracker',
     touch: 'تواصل',
     city: 'مصر الجديدة، القاهرة، مصر',
     legal: {
@@ -63,11 +65,11 @@ export const ar: Dict = {
     home: 'LCT | وكلاء الذكاء الاصطناعي والمواقع والتطبيقات والتسويق الرقمي في القاهرة',
     about: 'من نحن: شركة تقنية من القاهرة | LCT',
     services: 'خدماتنا: وكلاء الذكاء الاصطناعي والتسويق والمواقع والتطبيقات | LCT',
-    brands: 'علاماتنا: Saloony للعناية والتجميل في المنزل | LCT',
+    brands: 'علاماتنا: Saloony وExpenses Tracker | LCT',
     contact: 'تواصل معنا: البريد ومكتبنا في مصر الجديدة، القاهرة | LCT',
     privacy: 'سياسة الخصوصية | LCT',
     terms: 'شروط الاستخدام | LCT',
-    app: 'Expenses Tracker: تطبيق المصروفات لهواتف Android | LCT',
+    app: 'Expenses Tracker: تطبيق المصروفات الشخصية ورسائل البنوك لهواتف Android | LCT',
     appPrivacy: 'سياسة خصوصية تطبيق Expenses Tracker | LCT',
     notFound: 'الصفحة غير موجودة | LCT',
   },

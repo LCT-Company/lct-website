@@ -2,7 +2,9 @@
 import { Picture } from 'astro:assets';
 import { t as dict, pathOf, type Lang } from '../../i18n';
 import phone from '../../assets/images/phone.png';
+import { playUrl } from '../../lib/play';
 import Logo from '../Logo.astro';
+import etPhone from '../../assets/images/expenses-tracker-phone.png';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,7 +20,7 @@ const s = d.brands;
   <p class="lead">{s.eachBrandFacesIts}</p>
 </div></section>
 
-<section class="block"><div class="wrap feature">
+<section class="block" id="saloony"><div class="wrap feature">
   <div>
     <div class="meta"><span class="pill"><i></i><Fragment set:html={s.launching2027} /></span><span class="pill">{s.ourFirstBrand}</span></div>
     <h2 class="bname">Saloony</h2>
@@ -37,14 +39,37 @@ const s = d.brands;
   <figure><div class="ratio-phone"><Picture src={phone} alt={s.saloonyAlt} formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" loading="eager" /></div></figure>
 </div></section>
 
-<section class="block paper"><div class="wrap">
+<section class="block paper" id="expenses-tracker"><div class="wrap feature">
+  <div>
+    <div class="meta"><span class="pill"><i></i>{s.etAvailable}</span><span class="pill">{s.etTag}</span></div>
+    <h2 class="bname bname-sm"><bdi>Expenses Tracker</bdi></h2>
+    <p class="sub" style="margin-top: 20px">{s.etDesc}</p>
+    <dl class="spec">
+      <div><dt>{s.category}</dt><dd>{s.etCategoryValue}</dd></div>
+      <div><dt>{s.etMarket}</dt><dd>{s.etMarketValue}</dd></div>
+      <div><dt>{s.platforms}</dt><dd>{s.etPlatformsValue}</dd></div>
+      <div><dt>{s.status}</dt><dd>{s.etStatusValue}</dd></div>
+    </dl>
+    <div class="owner">
+      <Logo />
+      <span>{s.etOwner}</span>
+    </div>
+    <div class="ctas" style="margin-top: 28px">
+      <a class="btn primary" href={pathOf('app', lang)}>{s.etExplore}<svg class="arr" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a>
+      <a class="btn ghost" href={playUrl(lang)} target="_blank" rel="noopener noreferrer">{s.etGetIt}<span class="sr-only">{d.site.opensNewTab}</span></a>
+    </div>
+  </div>
+  <figure><div class="ratio-phone"><Picture src={etPhone} alt={s.expensesTrackerAlt} formats={["avif","webp"]} widths={[480,720,1000,1168]} sizes="(max-width: 900px) 100vw, 46vw" /></div></figure>
+</div></section>
+
+<section class="block"><div class="wrap">
   <div class="head">
     <h2 class="h2">{s.whatComesNext}</h2>
     <p class="sub">{s.weAreWorkingOn}</p>
   </div>
   <div class="tracks">
-    <div class="next">
-      <div class="ghostmark" aria-hidden="true"></div>
+    <div class="track">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
       <h3>{s.moreBrandsInDevelopment}</h3>
       <p>{s.weWillAnnounceThem}</p>
     </div>

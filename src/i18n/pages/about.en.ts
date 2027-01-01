@@ -14,7 +14,7 @@ export default {
   aiAgentsDigitalMarketing: "AI agents, digital marketing and creative, websites and apps, and consulting and training, under direct contracts with a clear scope.",
   ourServices: "Our services",
   brandsWeOwn: "Brands we own",
-  digitalProductsThatFace: "Digital products that face their customers under their own names and are legally owned by LCT. The first is Saloony.",
+  digitalProductsThatFace: "Digital products that face their customers under their own names and are legally owned by LCT. The first is Saloony, followed by Expenses Tracker.",
   ourBrands: "Our brands",
   howWeWork: "How we work.",
   fourPrinciplesWeKeep: "Four principles we keep with every client, on every project.",

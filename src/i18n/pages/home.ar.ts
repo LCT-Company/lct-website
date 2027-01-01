@@ -53,12 +53,18 @@ const ar: { [K in keyof typeof en]: string } = {
   weAreWorkingOn: "نعمل على أفكار جديدة في الخدمات والتجارة والذكاء الاصطناعي. لديك فكرة وتريد أن تبنيها معنا؟",
   partnerWithUs: "كن شريكًا معنا",
   saloonyIsATrademark: "Saloony علامة تجارية مملوكة لشركة LCT.",
+  expensesTrackerAvailable: "متاح على Google Play",
+  expensesTrackerPlatform: "Android · مصر",
+  expensesTrackerDesc: "سجّل مصروفاتك اليومية بلمسة أو لمستين واعرف كم يمكنك أن تنفق حتى راتبك القادم. محفوظة في ملف Google Sheet الخاص بك.",
+  aboutExpensesTracker: "عن Expenses Tracker",
+  expensesTrackerLegalNote: "وتطبيق Expenses Tracker من تطوير ونشر شركة LCT.",
   haveAProjectIn: "لديك مشروع في ذهنك؟",
   tellUsWhatYou: "أخبرنا بما تحتاجه، وسنعود إليك لنتفق على الخطوة الأولى.",
   chatIn1: "عايز أحجز ميعاد بكرة الساعة ٦",
   chatOut: "متاح بكرة الساعة ٦ مساءً مع أحمد. أأكّد لك الحجز؟",
   chatIn2: "أكّد",
   saloonyAlt: "تطبيق صالوني على الموبايل",
+  expensesTrackerAlt: "تطبيق Expenses Tracker على الموبايل",
 };
 
 export default ar;
